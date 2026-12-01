@@ -21,6 +21,7 @@ pub use crate::utilities::Get;
 pub struct Livewire {
     id: String,
     state: Arc<Value>,
+    errors: livewire::Errors,
 }
 
 impl Livewire {
@@ -33,7 +34,7 @@ impl Livewire {
         let state = serde_json::to_value(component)
             .map_err(|error| abort_with(500, format!("The schema's Livewire component can't be serialised: {error}")))?;
 
-        Ok(Self { id: context.id().to_owned(), state: Arc::new(state) })
+        Ok(Self { id: context.id().to_owned(), state: Arc::new(state), errors: context.errors().clone() })
     }
 }
 
@@ -44,6 +45,16 @@ pub struct ComponentContext<'a> {
     /// Where the component's state lives on the host, such as `data.title`.
     pub state_path: &'a str,
     pub livewire_id: &'a str,
+    /// The validation messages for this component, if its last validation failed.
+    pub errors: &'a [String],
+}
+
+/// One rule a component's state broke.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct Failure {
+    /// The rule's Laravel name, such as `required` or `max`.
+    pub rule: String,
+    pub message: String,
 }
 
 /// Something that can be placed in a schema.
@@ -60,10 +71,21 @@ pub trait Component: Send + Sync {
     /// The component's own HTML, without the grid cell the schema wraps it in.
     fn to_html<'a>(&'a self, context: &'a ComponentContext<'a>) -> BoxFuture<'a, Result<String>>;
 
+    /// The rules the component's state breaks. Hidden components are not asked.
+    fn validate<'a>(&'a self, state: &'a Value) -> BoxFuture<'a, Result<Vec<Failure>>> {
+        let _ = state;
+        Box::pin(async { Ok(Vec::new()) })
+    }
+
     /// The state the component starts with when its schema is filled.
     fn default_state(&self) -> Value {
         Value::Null
     }
+}
+
+/// A Livewire component with a form, so tests and helpers can find the schema and its state.
+pub trait HasSchemas {
+    fn form(&self) -> Schema;
 }
 
 /// Boxes components of different types into the list [`Schema::components`] takes.
@@ -107,6 +129,50 @@ impl Schema {
         self
     }
 
+    pub fn get_state_path(&self) -> Option<&str> {
+        self.state_path.as_deref()
+    }
+
+    /// Validates the schema against its host and returns its state.
+    ///
+    /// # Errors
+    ///
+    /// When a visible component's state breaks a rule, the messages are recorded in `effects`
+    /// under each component's state path and the returned error ends the method as a validation
+    /// failure. Errors from an earlier validation of this schema are cleared either way.
+    pub async fn get_state(
+        mut self,
+        host: &impl Serialize,
+        effects: &mut livewire::Effects,
+    ) -> Result<Map<String, Value>> {
+        let host = serde_json::to_value(host)
+            .map_err(|error| abort_with(500, format!("The schema's Livewire component can't be serialised: {error}")))?;
+        let host = Arc::new(host);
+        let container_path = self.state_path.clone().unwrap_or_default();
+        let get = Get::new(Arc::clone(&host), container_path.clone());
+        let scope = Arc::new(Scope::new().with(get.clone()));
+
+        let mut state = Map::new();
+        let mut errors = livewire::Errors::new();
+        let mut paths = Vec::with_capacity(self.components.len());
+        for component in &mut self.components {
+            component.attach(Arc::clone(&scope));
+            let path = join(&container_path, component.name());
+            let value = get.value(component.name());
+            if component.is_visible().await? {
+                let failures = component.validate(&value).await?;
+                if !failures.is_empty() {
+                    errors.insert(path.clone(), failures.into_iter().map(|failure| failure.message).collect());
+                }
+                state.insert(component.name().to_owned(), value);
+            }
+            paths.push(path);
+        }
+
+        effects.clear_errors(paths.iter().map(String::as_str));
+        if errors.is_empty() { Ok(state) } else { Err(effects.invalid(errors)) }
+    }
+
     /// The state of a freshly filled schema: every component at its default.
     pub fn default_state(&self) -> Map<String, Value> {
         self.components.iter().map(|component| (component.name().to_owned(), component.default_state())).collect()
@@ -147,7 +213,9 @@ impl Schema {
 
             html.push_str(&format!("<div{cell}>"));
             if visible {
-                let context = ComponentContext { key: &key, state_path: &state_path, livewire_id: &livewire.id };
+                let errors = livewire.errors.get(&state_path).map(Vec::as_slice).unwrap_or_default();
+                let context =
+                    ComponentContext { key: &key, state_path: &state_path, livewire_id: &livewire.id, errors };
                 html.push_str("<div class=\"fi-sc-component\">");
                 html.push_str(&component.to_html(&context).await?);
                 html.push_str("</div>");

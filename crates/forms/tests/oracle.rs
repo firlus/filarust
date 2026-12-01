@@ -4,6 +4,7 @@
 use filarust_forms::TextInput;
 use filarust_parity::{assert_same_html, golden, normalize};
 use filarust_schemas::{Get, Schema, components};
+use livewire::Effects;
 use laravel::foundation::ApplicationBuilder;
 use laravel::testing::prelude::*;
 use laravel::view::Html;
@@ -73,9 +74,51 @@ impl Component for ClosureHost {
     }
 }
 
+/// PHP: `App\Oracle\ValidationHost`.
+#[derive(Default, Serialize, Deserialize)]
+struct ValidationHost {
+    data: Map<String, Value>,
+}
+
+impl ValidationHost {
+    fn form(&self) -> Schema {
+        Schema::make()
+            .components(components![
+                TextInput::make("title").required().max_length(5),
+                TextInput::make("email").email(),
+            ])
+            .state_path("data")
+    }
+}
+
+impl Component for ValidationHost {
+    const NAME: &'static str = "app.oracle.validation-host";
+
+    async fn mount(&mut self) -> laravel::Result<()> {
+        self.data = self.form().default_state();
+        Ok(())
+    }
+
+    async fn render(&self, context: &Context<'_>) -> laravel::Result<Html> {
+        let form = self.form().to_html(&filarust_schemas::Livewire::new(context, self)?).await?;
+
+        Ok(Html::raw(format!("<div>{form}</div>")))
+    }
+
+    async fn call(&mut self, method: &str, _: &[Value], effects: &mut Effects) -> laravel::Result<Value> {
+        match method {
+            "save" => {
+                self.form().get_state(self, effects).await?;
+                Ok(Value::Null)
+            }
+            _ => Err(livewire::unknown_method(Self::NAME, method)),
+        }
+    }
+}
+
 fn configure() -> ApplicationBuilder {
     Application::configure().for_testing(env!("CARGO_MANIFEST_DIR")).with_providers(|providers| {
-        providers.add(LivewireServiceProvider::new().component::<TextInputHost>().component::<ClosureHost>());
+        providers.add(LivewireServiceProvider::new().component::<TextInputHost>().component::<ClosureHost>().component::<ValidationHost>());
     })
 }
 
@@ -87,6 +130,7 @@ fn create() -> Application {
 fn assert_matches_oracle<C: Component>(component: &Testable<C>, expected: &filarust_parity::Render) {
     assert_same_html(&normalize(component.html(), component.id()), &expected.html);
     assert_eq!(component.get("data"), Some(expected.data.clone()), "schema state");
+    assert_eq!(component.errors(), &expected.errors, "validation errors");
 }
 
 #[laravel::test(app = create)]
@@ -113,6 +157,29 @@ async fn closures_read_other_fields_like_filament(_app: Application) -> laravel:
 
     let component = component.set("data.name", "Michi").await?.assert_see("Nickname for Michi");
     assert_matches_oracle(&component, &golden.renders[1]);
+
+    Ok(())
+}
+
+#[laravel::test(app = create)]
+async fn validation_errors_render_like_filament(_app: Application) -> laravel::Result<()> {
+    let golden = golden("ValidationHost");
+    assert_eq!(golden.name, ValidationHost::NAME);
+
+    let component = livewire::testing::test(ValidationHost::default()).await?;
+    assert_matches_oracle(&component, &golden.renders[0]);
+
+    // A required field left empty and an invalid email address.
+    let component = component.set("data.email", "not-an-email").await?.call("save", []).await?;
+    assert_matches_oracle(&component, &golden.renders[1]);
+
+    // Too long; the email error goes away.
+    let component = component.set("data.title", "Too long").await?.set("data.email", "a@example.com").await?;
+    let component = component.call("save", []).await?;
+    assert_matches_oracle(&component, &golden.renders[2]);
+
+    let component = component.set("data.title", "Fine").await?.call("save", []).await?.assert_has_no_errors();
+    assert_matches_oracle(&component, &golden.renders[3]);
 
     Ok(())
 }

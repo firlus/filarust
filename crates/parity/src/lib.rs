@@ -4,6 +4,7 @@
 //! HTML is compared as a tree, not as text: whitespace between elements, attribute order and
 //! class order don't matter, everything else does.
 
+use std::collections::BTreeMap;
 use std::fmt::Write as _;
 use std::path::PathBuf;
 
@@ -16,6 +17,8 @@ pub struct Render {
     /// The canonical form of the oracle's HTML; compare it with [`normalize`]d output.
     pub html: String,
     pub data: Value,
+    /// Validation messages by property path.
+    pub errors: BTreeMap<String, Vec<String>>,
 }
 
 /// A fixture's golden renders: the first render, then one per step.
@@ -46,6 +49,8 @@ pub fn golden(fixture: &str) -> Golden {
             .map(|render| Render {
                 html: normalize(render["html"].as_str().expect("a render should hold HTML"), id),
                 data: render["data"].clone(),
+                // PHP writes an empty error bag as `[]`.
+                errors: serde_json::from_value(render["errors"].clone()).unwrap_or_default(),
             })
             .collect(),
     }

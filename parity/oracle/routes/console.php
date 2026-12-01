@@ -20,13 +20,21 @@ Artisan::command('oracle:dump {fixture?}', function (?string $fixture = null): v
     foreach ($fixtures as $fixture) {
         $class = 'App\\Oracle\\' . $fixture;
         $component = Livewire\Livewire::test($class);
-        $renders = [['step' => null, 'html' => $component->html(), 'data' => $component->instance()->data]];
+        $renders = [['step' => null, 'html' => $component->html(), 'data' => $component->instance()->data, 'errors' => []]];
 
         foreach ($class::steps() as $step) {
-            foreach ($step['set'] as $path => $value) {
+            foreach ($step['set'] ?? [] as $path => $value) {
                 $component->set($path, $value);
             }
-            $renders[] = ['step' => $step, 'html' => $component->html(), 'data' => $component->instance()->data];
+            if (isset($step['call'])) {
+                $component->call($step['call']);
+            }
+            $renders[] = [
+                'step' => $step,
+                'html' => $component->html(),
+                'data' => $component->instance()->data,
+                'errors' => $component->errors()->toArray(),
+            ];
         }
 
         $golden = [

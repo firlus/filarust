@@ -78,6 +78,35 @@ Tests return `laravel::Result<()>` and use `?`.
 | `expect($x)->toBeTrue()` / `toBeFalse()` | `assert!(x)` / `assert!(!x)` |
 | `expect($x)->toBeNull()` | `assert_eq!(x, None)` |
 
+## Tests that drive a Livewire component
+
+`livewire(SomeComponent::class)` becomes `livewire(SomeComponent::default())`, importing `livewire::testing::test as livewire`. Every step is a request, so every step is awaited:
+
+```php
+livewire(TestComponentWithEmailTextInput::class)
+    ->fillForm(['email' => 'not-an-email'])
+    ->call('save')
+    ->assertHasFormErrors(['email']);
+```
+```rust
+livewire(TestComponentWithEmailTextInput::default())
+    .await?
+    .fill_form(json!({ "email": "not-an-email" }))
+    .await?
+    .call("save", [])
+    .await?
+    .assert_has_form_errors(&["email"]);
+```
+
+- These tests need an application: `#[laravel::test(app = create)]` with a `create()` in the file that registers the file's components with `LivewireServiceProvider`.
+- Form helpers come from `filarust_forms::testing::TestsForms`; the component must implement `filarust_schemas::HasSchemas`.
+
+### Test-local components
+
+A PHP class extending the fixture `Livewire` host becomes a struct with a `data` map that implements `livewire::Component` and `HasSchemas`. Keep the PHP class name (as a type or type alias) and say which PHP class it is in a doc comment. `$this->data = $this->form->getState()` becomes `self.data = self.form().get_state(self, effects).await?`.
+
+When several upstream hosts differ only in their fields, one generic struct may stand in for them, as `Host<const FIELD: u8>` does in `text_input.rs`.
+
 ## Not covered yet
 
-Tests that drive a Livewire component (`livewire(...)->fillForm()->call()`), datasets (`->with([...])`), database fixtures, validation, actions and browser tests have no convention yet. Leave those rows `pending`.
+Datasets (`->with([...])`), database fixtures, actions, schema-level calls on a detached host (`Schema::make(Livewire::make())`), rendering assertions and browser tests have no convention yet. Leave those rows `pending`.

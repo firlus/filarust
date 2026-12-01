@@ -11,12 +11,12 @@ publish.workspace = true
 filarust-schemas.workspace = true
 filarust-support.workspace = true
 laravel-rust.workspace = true
+livewire.workspace = true
 serde_json.workspace = true
 
 [dev-dependencies]
 filarust-parity.workspace = true
 laravel-rust = { workspace = true, features = ["minijinja"] }
-livewire.workspace = true
 serde.workspace = true
 tokio = { version = "1", features = ["macros", "rt"] }
 
