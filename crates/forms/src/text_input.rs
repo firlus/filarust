@@ -2,11 +2,12 @@ use std::sync::Arc;
 
 use filarust_schemas::{Component, ComponentContext, Failure};
 use filarust_support::evaluation::BoxFuture;
-use filarust_support::html::{Attributes, e};
+use filarust_support::html::Attributes;
 use filarust_support::{Eval, IntoEval, Number, Scope};
 use laravel::Result;
 use serde_json::Value;
 
+use crate::field::{self, Field};
 use crate::validation;
 
 const DEFAULT_TEL_REGEX: &str = r"/^[+]*[(]{0,1}[0-9]{1,4}[)]{0,1}[-\s\.\/0-9]*$/";
@@ -177,7 +178,7 @@ impl TextInput {
     pub async fn get_label(&self) -> Result<String> {
         match &self.label {
             Some(label) => label.evaluate(&self.scope).await,
-            None => Ok(label_from(&self.name)),
+            None => Ok(field::label_from(&self.name)),
         }
     }
 
@@ -247,13 +248,7 @@ impl TextInput {
 
     /// The name validation messages call the field by: its label, starting in lower case.
     pub async fn get_validation_attribute(&self) -> Result<String> {
-        let label = self.get_label().await?;
-        let mut characters = label.chars();
-
-        Ok(match characters.next() {
-            Some(first) => first.to_lowercase().chain(characters).collect(),
-            None => String::new(),
-        })
+        Ok(field::validation_attribute(&self.get_label().await?))
     }
 
     async fn failures(&self, state: &Value) -> Result<Vec<Failure>> {
@@ -292,48 +287,28 @@ impl TextInput {
 
     async fn render(&self, context: &ComponentContext<'_>) -> Result<String> {
         let required = self.is_required().await?;
-        let required_mark = if required {
-            r#"<sup aria-hidden="true" class="fi-fo-field-label-required-mark">*</sup>"#
-        } else {
-            ""
-        };
-        let error = context.errors.first();
-        let error_id = format!("{}-error", context.key);
+        let invalid = !context.errors.is_empty();
         let input = Attributes::new()
-            .set_if(error.is_some(), "aria-describedby", &error_id)
-            .set_if(error.is_some(), "aria-invalid", "true")
+            .set_if(invalid, "aria-describedby", field::error_id(context.key))
+            .set_if(invalid, "aria-invalid", "true")
             .set("id", context.key)
             .set_some("maxlength", self.get_max_length().await?.map(|length| length.to_string()))
             .set_if(required, "required", "required")
             .set("type", self.get_type().await?)
             .set(if self.live { "wire:model.live" } else { "wire:model" }, context.state_path)
             .set("class", "fi-input");
+        let wrapper = Attributes::new()
+            .set("x-on:focus-input.stop", "$el.querySelector('input')?.focus()")
+            .class([("fi-fo-text-input", true), ("fi-input-wrp", true), ("fi-invalid", invalid)]);
 
-        Ok(format!(
-            concat!(
-                r#"<div data-field-wrapper class="fi-fo-field">"#,
-                r#"<div class="fi-fo-field-label-col"><div class="fi-fo-field-label-ctn">"#,
-                r#"<label for="{id}" class="fi-fo-field-label"><span class="fi-fo-field-label-content">{label}{required_mark}</span></label>"#,
-                r#"</div></div>"#,
-                r#"<div class="fi-fo-field-content-col">"#,
-                r#"<div x-on:focus-input.stop="$el.querySelector(&#039;input&#039;)?.focus()" class="fi-fo-text-input fi-input-wrp{invalid}">"#,
-                r#"<div class="fi-input-wrp-content-ctn"><input{input} /></div>"#,
-                r#"</div>{error}</div></div>"#,
-            ),
-            id = e(context.key),
-            label = e(&self.get_label().await?),
-            required_mark = required_mark,
-            input = input,
-            invalid = if error.is_some() { " fi-invalid" } else { "" },
-            error = match error {
-                Some(message) => format!(
-                    r#"<p id="{}" data-validation-error class="fi-fo-field-wrp-error-message">{}</p>"#,
-                    e(&error_id),
-                    e(message)
-                ),
-                None => String::new(),
-            },
-        ))
+        Ok(Field {
+            context,
+            label: &self.get_label().await?,
+            required,
+            wrapper_class: None,
+            control: format!(r#"<div{wrapper}><div class="fi-input-wrp-content-ctn"><input{input} /></div></div>"#),
+        }
+        .to_html())
     }
 }
 
@@ -363,29 +338,5 @@ impl Component for TextInput {
 
     fn to_html<'a>(&'a self, context: &'a ComponentContext<'a>) -> BoxFuture<'a, Result<String>> {
         Box::pin(self.render(context))
-    }
-}
-
-/// The default label for a field name, as Filament derives it: the last segment, with
-/// separators as spaces and the first letter capitalised.
-fn label_from(name: &str) -> String {
-    let words = name.rsplit('.').next().unwrap_or(name).replace(['-', '_'], " ");
-    let mut characters = words.chars();
-
-    match characters.next() {
-        Some(first) => first.to_uppercase().chain(characters).collect(),
-        None => String::new(),
-    }
-}
-
-#[cfg(test)]
-mod tests {
-    use super::*;
-
-    #[test]
-    fn labels_come_from_names() {
-        assert_eq!(label_from("title"), "Title");
-        assert_eq!(label_from("first_name"), "First name");
-        assert_eq!(label_from("author.display-name"), "Display name");
     }
 }

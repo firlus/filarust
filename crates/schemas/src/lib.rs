@@ -7,7 +7,7 @@ mod utilities;
 
 use std::sync::Arc;
 
-use filarust_support::Scope;
+use filarust_support::{Record, Relationship, Scope};
 use filarust_support::evaluation::BoxFuture;
 use filarust_support::html::{Attributes, js};
 use laravel::view::Html;
@@ -77,6 +77,11 @@ pub trait Component: Send + Sync {
         Box::pin(async { Ok(Vec::new()) })
     }
 
+    /// The methods the browser may call on the component through its schema.
+    fn exposed_methods(&self) -> &'static [&'static str] {
+        &[]
+    }
+
     /// The state the component starts with when its schema is filled.
     fn default_state(&self) -> Value {
         Value::Null
@@ -96,17 +101,31 @@ macro_rules! components {
     };
 }
 
+/// The model a schema edits, as closures and relationship-backed fields see it.
+#[derive(Debug, Clone, Copy)]
+pub struct ModelInfo {
+    pub table: &'static str,
+    pub relationships: &'static [Relationship],
+}
+
+impl ModelInfo {
+    pub fn relationship(&self, name: &str) -> Option<&'static Relationship> {
+        self.relationships.iter().find(|relationship| relationship.name == name)
+    }
+}
+
 /// A tree of components and where its state lives on the host.
 pub struct Schema {
     key: String,
     state_path: Option<String>,
+    model: Option<ModelInfo>,
     components: Vec<Box<dyn Component>>,
 }
 
 impl Schema {
     /// A schema with the key `form`.
     pub fn make() -> Self {
-        Self { key: "form".to_owned(), state_path: None, components: Vec::new() }
+        Self { key: "form".to_owned(), state_path: None, model: None, components: Vec::new() }
     }
 
     /// The name the browser addresses the schema by.
@@ -127,6 +146,22 @@ impl Schema {
     pub fn state_path(mut self, path: impl Into<String>) -> Self {
         self.state_path = Some(path.into());
         self
+    }
+
+    /// The model the schema edits. PHP: `->model(Post::class)`.
+    #[must_use]
+    pub fn model<M: Record>(mut self) -> Self {
+        self.model = Some(ModelInfo { table: M::TABLE, relationships: M::RELATIONSHIPS });
+        self
+    }
+
+    fn scope(&self, get: Get) -> Arc<Scope> {
+        let scope = Scope::new().with(get);
+
+        Arc::new(match self.model {
+            Some(model) => scope.with(model),
+            None => scope,
+        })
     }
 
     pub fn get_state_path(&self) -> Option<&str> {
@@ -150,7 +185,7 @@ impl Schema {
         let host = Arc::new(host);
         let container_path = self.state_path.clone().unwrap_or_default();
         let get = Get::new(Arc::clone(&host), container_path.clone());
-        let scope = Arc::new(Scope::new().with(get.clone()));
+        let scope = self.scope(get.clone());
 
         let mut state = Map::new();
         let mut errors = livewire::Errors::new();
@@ -185,7 +220,7 @@ impl Schema {
     /// Fails when a component's closure fails.
     pub async fn to_html(mut self, livewire: &Livewire) -> Result<Html> {
         let container_path = self.state_path.clone().unwrap_or_default();
-        let scope = Arc::new(Scope::new().with(Get::new(Arc::clone(&livewire.state), container_path.clone())));
+        let scope = self.scope(Get::new(Arc::clone(&livewire.state), container_path.clone()));
 
         let attributes = Attributes::new()
             .set("x-data", format!("filamentSchema({{ livewireId: '{}', schemaKey: '{}' }})", livewire.id, self.key))
@@ -203,7 +238,7 @@ impl Schema {
 
             let mut cell = Attributes::new().set("wire:partial", format!("schema-component::{key}"));
             if visible {
-                let alpine = json!({ "key": key, "exposedMethods": [], "path": state_path, "containerPath": container_path });
+                let alpine = json!({ "key": key, "exposedMethods": component.exposed_methods(), "path": state_path, "containerPath": container_path });
                 cell = cell.set("x-data", format!("filamentSchemaComponent({})", js(&alpine)));
             }
             cell = cell

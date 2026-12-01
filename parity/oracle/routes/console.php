@@ -19,6 +19,12 @@ Artisan::command('oracle:dump {fixture?}', function (?string $fixture = null): v
 
     foreach ($fixtures as $fixture) {
         $class = 'App\\Oracle\\' . $fixture;
+
+        // Every fixture starts from an empty database, so ids are the same on every run.
+        Artisan::call('migrate:fresh', ['--force' => true]);
+        if (method_exists($class, 'seed')) {
+            $class::seed();
+        }
         $component = Livewire\Livewire::test($class);
         $renders = [['step' => null, 'html' => $component->html(), 'data' => $component->instance()->data, 'errors' => []]];
 

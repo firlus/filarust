@@ -10,11 +10,13 @@ publish.workspace = true
 [dependencies]
 filarust-schemas.workspace = true
 filarust-support.workspace = true
-laravel-rust.workspace = true
+laravel-rust = { workspace = true, features = ["database"] }
 livewire.workspace = true
+md-5 = "0.10"
 serde_json.workspace = true
 
 [dev-dependencies]
+filarust-fixtures.workspace = true
 filarust-parity.workspace = true
 laravel-rust = { workspace = true, features = ["minijinja"] }
 serde.workspace = true

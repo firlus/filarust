@@ -87,7 +87,7 @@ impl<T: Clone> Clone for Eval<T> {
 }
 
 /// Anything a setter accepts for a setting of type `T`: a `T`, or a sync or async closure
-/// returning `T` whose arguments implement [`FromScope`].
+/// returning `T` or `laravel::Result<T>` whose arguments implement [`FromScope`].
 ///
 /// `Marker` only tells the implementations apart so the compiler can pick one; callers never
 /// name it.
@@ -106,6 +106,8 @@ pub mod marker {
     pub struct Text;
     pub struct Sync<Args>(PhantomData<Args>);
     pub struct Async<Args>(PhantomData<Args>);
+    pub struct TrySync<Args>(PhantomData<Args>);
+    pub struct TryAsync<Args>(PhantomData<Args>);
 }
 
 impl<T> IntoEval<T, marker::Value> for T {
@@ -149,6 +151,36 @@ macro_rules! closures {
                             let future = self($($argument),*);
                             Box::pin(async move { Ok(future.await) })
                         }
+                        Err(error) => Box::pin(async move { Err(error) }),
+                    }
+                }))
+            }
+        }
+
+        impl<T, F, $($argument),*> IntoEval<T, marker::TrySync<($($argument,)*)>> for F
+        where
+            F: Fn($($argument),*) -> Result<T> + Send + Sync + 'static,
+            $($argument: FromScope,)*
+        {
+            #[allow(unused_variables)]
+            fn into_eval(self) -> Eval<T> {
+                Eval::Sync(Arc::new(move |scope| self($($argument::from_scope(scope)?),*)))
+            }
+        }
+
+        impl<T, F, Fut, $($argument),*> IntoEval<T, marker::TryAsync<($($argument,)*)>> for F
+        where
+            F: Fn($($argument),*) -> Fut + Send + Sync + 'static,
+            Fut: Future<Output = Result<T>> + Send + 'static,
+            T: 'static,
+            $($argument: FromScope,)*
+        {
+            #[allow(unused_variables, non_snake_case)]
+            fn into_eval(self) -> Eval<T> {
+                Eval::Async(Arc::new(move |scope| {
+                    let arguments: Result<($($argument,)*)> = (|| Ok(($($argument::from_scope(scope)?,)*)))();
+                    match arguments {
+                        Ok(($($argument,)*)) => Box::pin(self($($argument),*)),
                         Err(error) => Box::pin(async move { Err(error) }),
                     }
                 }))
@@ -264,6 +296,21 @@ mod tests {
         assert_eq!(field.label.unwrap().evaluate(&scope()).await.unwrap(), "MICHI");
         assert!(field.required.unwrap().evaluate(&scope()).await.unwrap());
         assert_eq!(field.max_length.unwrap().evaluate(&scope()).await.unwrap(), 10);
+    }
+
+    #[tokio::test]
+    async fn closures_may_fail() {
+        let field = Field::default()
+            .label(|name: Name| -> Result<String> { Ok(name.0) })
+            .required_when(async |count: Count| -> Result<bool> {
+                let parsed: u32 = "3".parse().map_err(|_| abort_with(500, "not a number"))?;
+                Ok(count.0 == parsed)
+            })
+            .max_length(async || -> Result<u32> { Err(abort_with(500, "the database is down")) });
+
+        assert_eq!(field.label.unwrap().evaluate(&scope()).await.unwrap(), "Michi");
+        assert!(field.required.unwrap().evaluate(&scope()).await.unwrap());
+        assert!(field.max_length.unwrap().evaluate(&scope()).await.is_err());
     }
 
     #[tokio::test]

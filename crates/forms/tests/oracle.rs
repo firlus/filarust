@@ -1,7 +1,8 @@
 //! Renders the same fixtures as the PHP oracle (`parity/oracle/app/Oracle`) and compares the
 //! HTML and state with its golden output.
 
-use filarust_forms::TextInput;
+use filarust_fixtures::models::{Post, User};
+use filarust_forms::{Select, TextInput};
 use filarust_parity::{assert_same_html, golden, normalize};
 use filarust_schemas::{Get, Schema, components};
 use livewire::Effects;
@@ -116,10 +117,45 @@ impl Component for ValidationHost {
     }
 }
 
+/// PHP: `App\Oracle\SelectHost`.
+#[derive(Default, Serialize, Deserialize)]
+struct SelectHost {
+    data: Map<String, Value>,
+}
+
+impl SelectHost {
+    fn form(&self) -> Schema {
+        Schema::make()
+            .components(components![
+                Select::make("author_id").relationship("author", "name"),
+                TextInput::make("title").visible(async || -> laravel::Result<bool> { Ok(User::query().count().await? > 2) }),
+            ])
+            .model::<Post>()
+            .state_path("data")
+    }
+}
+
+impl Component for SelectHost {
+    const NAME: &'static str = "app.oracle.select-host";
+
+    async fn mount(&mut self) -> laravel::Result<()> {
+        self.data = self.form().default_state();
+        Ok(())
+    }
+
+    async fn render(&self, context: &Context<'_>) -> laravel::Result<Html> {
+        let form = self.form().to_html(&filarust_schemas::Livewire::new(context, self)?).await?;
+
+        Ok(Html::raw(format!("<div>{form}</div>")))
+    }
+}
+
 fn configure() -> ApplicationBuilder {
-    Application::configure().for_testing(env!("CARGO_MANIFEST_DIR")).with_providers(|providers| {
-        providers.add(LivewireServiceProvider::new().component::<TextInputHost>().component::<ClosureHost>().component::<ValidationHost>());
-    })
+    let app = Application::configure().for_testing(env!("CARGO_MANIFEST_DIR")).with_providers(|providers| {
+        providers.add(LivewireServiceProvider::new().component::<TextInputHost>().component::<ClosureHost>().component::<ValidationHost>().component::<SelectHost>());
+    });
+
+    filarust_fixtures::with_database(app)
 }
 
 fn create() -> Application {
@@ -180,6 +216,34 @@ async fn validation_errors_render_like_filament(_app: Application) -> laravel::R
 
     let component = component.set("data.title", "Fine").await?.call("save", []).await?.assert_has_no_errors();
     assert_matches_oracle(&component, &golden.renders[3]);
+
+    Ok(())
+}
+
+#[laravel::test(app = create)]
+async fn a_relationship_select_and_a_database_closure_render_like_filament(_app: Application) -> laravel::Result<()> {
+    let golden = golden("SelectHost");
+    assert_eq!(golden.name, SelectHost::NAME);
+
+    // The oracle's `seed()`: three users, so ids are 1, 2 and 3.
+    for name in ["Zoe", "Adam", "Michi"] {
+        User::factory().state(move |user, _| user.name(name).email(format!("{}@example.com", name.to_lowercase()))).create().await?;
+    }
+
+    let component = livewire::testing::test(SelectHost::default()).await?;
+    assert_matches_oracle(&component, &golden.renders[0]);
+
+    let component = component.set("data.author_id", 2).await?;
+    assert_matches_oracle(&component, &golden.renders[1]);
+
+    Ok(())
+}
+
+#[laravel::test(app = create)]
+async fn the_database_closure_hides_the_field_when_there_are_too_few_users(_app: Application) -> laravel::Result<()> {
+    User::factory().create().await?;
+
+    livewire::testing::test(SelectHost::default()).await?.assert_dont_see("for=\"form.title\"").assert_see("for=\"form.author_id\"");
 
     Ok(())
 }
