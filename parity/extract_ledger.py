@@ -5,6 +5,15 @@ Re-running keeps the status, reason and rust_test of rows that already exist, ad
 rows for new upstream tests as `pending`, and marks rows whose upstream test has
 disappeared as `removed` so nothing vanishes silently.
 
+A Rust test claims an upstream test with a comment directly above it:
+
+    // upstream: tests/src/Forms/Components/TextInputTest.php :: `email()` :: can set `email()`
+    #[tokio::test]
+    async fn can_set_email() { ... }
+
+The parts are the upstream file, its `describe` path (empty when there is none) and the
+test name. Claimed rows become `ported`; a claim that matches no row is an error.
+
     python3 parity/extract_ledger.py            # rewrite the ledger
     python3 parity/extract_ledger.py --check    # exit 1 if the ledger is out of date
     python3 parity/extract_ledger.py --summary  # print counts only
@@ -36,6 +45,9 @@ SKIPPED_AREAS = {
     "SparkBillingProvider": "wraps Laravel Spark, which has no Rust counterpart",
     "Rector": "PHP upgrade tooling",
 }
+
+MARKER = re.compile(r"^\s*// upstream: (?P<file>\S+) :: (?P<describe>.*?) :: (?P<name>.+?)\s*$")
+RUST_FN = re.compile(r"^\s*(?:pub\s+)?(?:async\s+)?fn\s+(?P<name>\w+)")
 
 DECLARATION = re.compile(r"""^(?P<indent>[ \t]*)(?P<kind>it|test|describe)\(\s*(?P<q>['"])(?P<name>(?:\\.|(?!(?P=q)).)*)(?P=q)""")
 
@@ -134,6 +146,40 @@ def merged(rows: list[dict[str, str]]) -> list[dict[str, str]]:
     return sorted(result, key=lambda row: tuple(row[field] for field in KEY))
 
 
+def claims() -> dict[tuple[str, ...], str]:
+    """Upstream tests claimed by `// upstream:` comments, mapped to `path::function`."""
+    found: dict[tuple[str, ...], str] = {}
+    for path in sorted((ROOT / "crates").rglob("*.rs")):
+        lines = path.read_text(encoding="utf-8").splitlines()
+        for number, line in enumerate(lines):
+            marker = MARKER.match(line)
+            if not marker:
+                continue
+            function = next((RUST_FN.match(later) for later in lines[number + 1 : number + 6] if RUST_FN.match(later)), None)
+            where = f"{path.relative_to(ROOT).as_posix()}::{function['name'] if function else '?'}"
+            key = (marker["file"], marker["describe"], marker["name"])
+            if key in found:
+                sys.exit(f"{where} and {found[key]} both claim {' :: '.join(key)}")
+            found[key] = where
+    return found
+
+
+def claimed(rows: list[dict[str, str]]) -> list[dict[str, str]]:
+    found = claims()
+    for row in rows:
+        key = tuple(row[field] for field in KEY)
+        where = found.pop(key, None)
+        if where:
+            if row["status"] == "skipped":
+                sys.exit(f"{where} claims a test the ledger skips: {' :: '.join(key)}")
+            row.update({"status": "ported", "rust_test": where})
+        elif row["status"] == "ported":
+            row.update({"status": "pending", "rust_test": ""})
+    if found:
+        sys.exit("no upstream test matches:\n" + "\n".join(f"  {where}: {' :: '.join(key)}" for key, where in found.items()))
+    return rows
+
+
 def render(rows: list[dict[str, str]]) -> str:
     from io import StringIO
 
@@ -167,7 +213,7 @@ def main() -> int:
     if not TESTS.is_dir():
         print(f"missing {TESTS}; run `git submodule update --init`", file=sys.stderr)
         return 2
-    rows = merged(upstream_rows())
+    rows = claimed(merged(upstream_rows()))
     text = render(rows)
     if "--summary" in sys.argv:
         print(summary(rows))

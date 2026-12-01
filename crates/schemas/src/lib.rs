@@ -39,8 +39,6 @@ impl Livewire {
 
 /// What a component is given to render itself.
 pub struct ComponentContext<'a> {
-    /// The utilities closures can ask for.
-    pub scope: &'a Scope,
     /// The component's key from the root of the page, such as `form.title`.
     pub key: &'a str,
     /// Where the component's state lives on the host, such as `data.title`.
@@ -53,7 +51,11 @@ pub trait Component: Send + Sync {
     /// The component's name, which keys it and its state within its container.
     fn name(&self) -> &str;
 
-    fn is_visible<'a>(&'a self, scope: &'a Scope) -> BoxFuture<'a, Result<bool>>;
+    /// Gives the component the utilities its closures can ask for. A component that was never
+    /// attached evaluates its closures with none.
+    fn attach(&mut self, scope: Arc<Scope>);
+
+    fn is_visible(&self) -> BoxFuture<'_, Result<bool>>;
 
     /// The component's own HTML, without the grid cell the schema wraps it in.
     fn to_html<'a>(&'a self, context: &'a ComponentContext<'a>) -> BoxFuture<'a, Result<String>>;
@@ -115,9 +117,9 @@ impl Schema {
     /// # Errors
     ///
     /// Fails when a component's closure fails.
-    pub async fn to_html(&self, livewire: &Livewire) -> Result<Html> {
+    pub async fn to_html(mut self, livewire: &Livewire) -> Result<Html> {
         let container_path = self.state_path.clone().unwrap_or_default();
-        let scope = Scope::new().with(Get::new(Arc::clone(&livewire.state), container_path.clone()));
+        let scope = Arc::new(Scope::new().with(Get::new(Arc::clone(&livewire.state), container_path.clone())));
 
         let attributes = Attributes::new()
             .set("x-data", format!("filamentSchema({{ livewireId: '{}', schemaKey: '{}' }})", livewire.id, self.key))
@@ -127,10 +129,11 @@ impl Schema {
             .set("style", "--cols-default: repeat(1, minmax(0, 1fr));");
 
         let mut html = format!("<div{attributes}>");
-        for component in &self.components {
+        for component in &mut self.components {
+            component.attach(Arc::clone(&scope));
             let key = format!("{}.{}", self.key, component.name());
             let state_path = join(&container_path, component.name());
-            let visible = component.is_visible(&scope).await?;
+            let visible = component.is_visible().await?;
 
             let mut cell = Attributes::new().set("wire:partial", format!("schema-component::{key}"));
             if visible {
@@ -144,8 +147,7 @@ impl Schema {
 
             html.push_str(&format!("<div{cell}>"));
             if visible {
-                let context =
-                    ComponentContext { scope: &scope, key: &key, state_path: &state_path, livewire_id: &livewire.id };
+                let context = ComponentContext { key: &key, state_path: &state_path, livewire_id: &livewire.id };
                 html.push_str("<div class=\"fi-sc-component\">");
                 html.push_str(&component.to_html(&context).await?);
                 html.push_str("</div>");

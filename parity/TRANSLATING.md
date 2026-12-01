@@ -1,0 +1,83 @@
+# Translating upstream tests
+
+How a Filament Pest test becomes a Rust test here. These conventions exist so that tests translated by different people (or agents) come out the same. They are settled only as far as the code has got; extend this file when a new PHP pattern gets its first Rust form.
+
+## Where tests go
+
+| Upstream | Here |
+|---|---|
+| `tests/src/Forms/Components/TextInputTest.php` | `crates/forms/tests/components/text_input.rs` |
+| a `describe()` block | not mirrored as a module; it is part of the claim line |
+| a test-local component class | a struct in the same Rust file |
+
+One Rust module per upstream file, listed in the test target's `main.rs`.
+
+## Claiming a test
+
+Put this directly above the test:
+
+```rust
+// upstream: tests/src/Forms/Components/TextInputTest.php :: `email()` :: can set `email()`
+#[tokio::test]
+async fn can_set_email() -> Result<()> {
+```
+
+The parts are the upstream file, the `describe` path (joined with ` > `, empty if none) and the test name, exactly as in `parity/ledger.csv`. Then run `python3 parity/extract_ledger.py`: the row becomes `ported`. A claim that matches no row fails the script.
+
+Translate the whole test or don't claim it. If behaviour has to differ, the row is `adapted` with a reason, set by hand in the ledger.
+
+## Naming
+
+- Methods are the PHP names in snake case: `maxLength()` → `max_length()`, `getType()` → `get_type()`, `isEmail()` → `is_email()`.
+- A PHP name that is a Rust keyword gets a qualifier: `type()` → `input_type()`.
+- Test functions are the upstream name in snake case without the backticks: ``can set `email()` `` → `can_set_email`.
+
+## Builders
+
+PHP setters mutate and return `$this`. Rust setters take and return `self`, so a test that configures in steps rebinds:
+
+```php
+$input = TextInput::make('email');
+$input->email();
+```
+```rust
+let input = TextInput::make("email");
+let input = input.email();
+```
+
+## Optional conditions
+
+PHP gives most boolean setters an optional condition. Rust has no default arguments, so there are two methods:
+
+| PHP | Rust |
+|---|---|
+| `->email()` | `.email()` |
+| `->email(false)` | `.email_when(false)` |
+| `->required(fn (Get $get) => ...)` | `.required_when(\|get: Get\| ...)` |
+
+## Values and closures
+
+Every setting takes a plain value, a sync closure or an async closure.
+
+- Closure parameters are typed utilities, not names: `fn (Get $get)` → `|get: Get|`. They always need the type annotation.
+- A closure returns exactly the setting's type. For text that is `String`: `static fn (): string => 'search'` → `|| String::from("search")`. Plain values may be `&str`.
+- Numbers that PHP types as `int | float` are `filarust_support::Number`. Literals work directly (`.max_value(100)`, `.max_value(99.5)`); a closure returns `Number::from(999)`.
+- Use an async closure only where the PHP closure does I/O.
+
+## Getters
+
+Getters are async and fallible because a setting may be an async closure: `$input->getType()` → `input.get_type().await?`. A component that is not in a schema evaluates its closures with no utilities available, which is what upstream's detached unit tests rely on.
+
+Tests return `laravel::Result<()>` and use `?`.
+
+## Assertions
+
+| Pest | Rust |
+|---|---|
+| `expect($x)->toBe($y)` | `assert_eq!(x, y)` |
+| `expect($x)->toBeTrue()` / `toBeFalse()` | `assert!(x)` / `assert!(!x)` |
+| `expect($x)->toBeNull()` | `assert_eq!(x, None)` |
+
+## Not covered yet
+
+Tests that drive a Livewire component (`livewire(...)->fillForm()->call()`), datasets (`->with([...])`), database fixtures, validation, actions and browser tests have no convention yet. Leave those rows `pending`.

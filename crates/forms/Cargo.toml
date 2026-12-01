@@ -18,3 +18,8 @@ filarust-parity.workspace = true
 laravel-rust = { workspace = true, features = ["minijinja"] }
 livewire.workspace = true
 serde.workspace = true
+tokio = { version = "1", features = ["macros", "rt"] }
+
+[[test]]
+name = "components"
+path = "tests/components/main.rs"

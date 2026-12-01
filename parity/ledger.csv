@@ -3377,8 +3377,8 @@ Forms,tests/src/Forms/Components/TextInput/Actions/ShowPasswordActionTest.php,,h
 Forms,tests/src/Forms/Components/TextInputTest.php,`copyable()`,can set `copyable()`,unit,,pending,,
 Forms,tests/src/Forms/Components/TextInputTest.php,`currentPassword()`,returns fluent `$this` from `currentPassword()`,unit,,pending,,
 Forms,tests/src/Forms/Components/TextInputTest.php,`currentPassword()`,returns fluent `$this` from `currentPassword()` with guard,unit,,pending,,
-Forms,tests/src/Forms/Components/TextInputTest.php,`email()`,can set `email()`,unit,,pending,,
-Forms,tests/src/Forms/Components/TextInputTest.php,`email()`,can undo `email()` with `false`,unit,,pending,,
+Forms,tests/src/Forms/Components/TextInputTest.php,`email()`,can set `email()`,unit,,ported,,crates/forms/tests/components/text_input.rs::can_set_email
+Forms,tests/src/Forms/Components/TextInputTest.php,`email()`,can undo `email()` with `false`,unit,,ported,,crates/forms/tests/components/text_input.rs::can_undo_email_with_false
 Forms,tests/src/Forms/Components/TextInputTest.php,`integer()`,can set `integer()`,unit,,pending,,
 Forms,tests/src/Forms/Components/TextInputTest.php,`integer()`,derives `integer()` input attributes from its boolean condition,unit,yes,pending,,
 Forms,tests/src/Forms/Components/TextInputTest.php,`integer()`,reevaluates dynamic `integer()` input attribute defaults,unit,,pending,,
@@ -3387,26 +3387,26 @@ Forms,tests/src/Forms/Components/TextInputTest.php,`isPasswordRevealable()` logi
 Forms,tests/src/Forms/Components/TextInputTest.php,`mask()`,can set `mask()`,unit,,pending,,
 Forms,tests/src/Forms/Components/TextInputTest.php,`mask()`,can set `mask()` with `RawJs`,unit,,pending,,
 Forms,tests/src/Forms/Components/TextInputTest.php,`mask()`,can set `mask()` with a `Closure`,unit,,pending,,
-Forms,tests/src/Forms/Components/TextInputTest.php,`maxValue()`,can set `maxValue()`,unit,,pending,,
-Forms,tests/src/Forms/Components/TextInputTest.php,`maxValue()`,can set `maxValue()` with a `Closure`,unit,,pending,,
-Forms,tests/src/Forms/Components/TextInputTest.php,`minValue()`,can set `minValue()`,unit,,pending,,
-Forms,tests/src/Forms/Components/TextInputTest.php,`minValue()`,can set `minValue()` with a `Closure`,unit,,pending,,
+Forms,tests/src/Forms/Components/TextInputTest.php,`maxValue()`,can set `maxValue()`,unit,,ported,,crates/forms/tests/components/text_input.rs::can_set_max_value
+Forms,tests/src/Forms/Components/TextInputTest.php,`maxValue()`,can set `maxValue()` with a `Closure`,unit,,ported,,crates/forms/tests/components/text_input.rs::can_set_max_value_with_a_closure
+Forms,tests/src/Forms/Components/TextInputTest.php,`minValue()`,can set `minValue()`,unit,,ported,,crates/forms/tests/components/text_input.rs::can_set_min_value
+Forms,tests/src/Forms/Components/TextInputTest.php,`minValue()`,can set `minValue()` with a `Closure`,unit,,ported,,crates/forms/tests/components/text_input.rs::can_set_min_value_with_a_closure
 Forms,tests/src/Forms/Components/TextInputTest.php,`numeric()`,can set `numeric()`,unit,,pending,,
 Forms,tests/src/Forms/Components/TextInputTest.php,`numeric()`,can undo `numeric()` with `false`,unit,,pending,,
 Forms,tests/src/Forms/Components/TextInputTest.php,`numeric()`,defaults input attributes to `null` and can reset them after `numeric()` and `integer()`,unit,,pending,,
 Forms,tests/src/Forms/Components/TextInputTest.php,`numeric()`,derives `numeric()` input attributes from its boolean condition,unit,yes,pending,,
 Forms,tests/src/Forms/Components/TextInputTest.php,`numeric()`,preserves input attribute configuration order around `numeric()` and `integer()`,unit,,pending,,
 Forms,tests/src/Forms/Components/TextInputTest.php,`numeric()`,reevaluates dynamic `numeric()` input attribute defaults,unit,,pending,,
-Forms,tests/src/Forms/Components/TextInputTest.php,`password()`,can set `password()`,unit,,pending,,
+Forms,tests/src/Forms/Components/TextInputTest.php,`password()`,can set `password()`,unit,,ported,,crates/forms/tests/components/text_input.rs::can_set_password
 Forms,tests/src/Forms/Components/TextInputTest.php,`revealable()`,can set `revealable()` on a `password()` input,unit,,pending,,
-Forms,tests/src/Forms/Components/TextInputTest.php,`tel()`,can set `tel()`,unit,,pending,,
-Forms,tests/src/Forms/Components/TextInputTest.php,`telRegex()`,can set `telRegex()`,unit,,pending,,
-Forms,tests/src/Forms/Components/TextInputTest.php,`telRegex()`,can set `telRegex()` with a `Closure`,unit,,pending,,
-Forms,tests/src/Forms/Components/TextInputTest.php,`type()`,can set `type()` with a `Closure`,unit,,pending,,
-Forms,tests/src/Forms/Components/TextInputTest.php,`type()`,can set custom `type()`,unit,,pending,,
-Forms,tests/src/Forms/Components/TextInputTest.php,`type()`,custom `type()` takes precedence over `email()`,unit,,pending,,
-Forms,tests/src/Forms/Components/TextInputTest.php,`type()`,defaults `getType()` to `text`,unit,,pending,,
-Forms,tests/src/Forms/Components/TextInputTest.php,`url()`,can set `url()`,unit,,pending,,
+Forms,tests/src/Forms/Components/TextInputTest.php,`tel()`,can set `tel()`,unit,,ported,,crates/forms/tests/components/text_input.rs::can_set_tel
+Forms,tests/src/Forms/Components/TextInputTest.php,`telRegex()`,can set `telRegex()`,unit,,ported,,crates/forms/tests/components/text_input.rs::can_set_tel_regex
+Forms,tests/src/Forms/Components/TextInputTest.php,`telRegex()`,can set `telRegex()` with a `Closure`,unit,,ported,,crates/forms/tests/components/text_input.rs::can_set_tel_regex_with_a_closure
+Forms,tests/src/Forms/Components/TextInputTest.php,`type()`,can set `type()` with a `Closure`,unit,,ported,,crates/forms/tests/components/text_input.rs::can_set_type_with_a_closure
+Forms,tests/src/Forms/Components/TextInputTest.php,`type()`,can set custom `type()`,unit,,ported,,crates/forms/tests/components/text_input.rs::can_set_custom_type
+Forms,tests/src/Forms/Components/TextInputTest.php,`type()`,custom `type()` takes precedence over `email()`,unit,,ported,,crates/forms/tests/components/text_input.rs::custom_type_takes_precedence_over_email
+Forms,tests/src/Forms/Components/TextInputTest.php,`type()`,defaults `getType()` to `text`,unit,,ported,,crates/forms/tests/components/text_input.rs::defaults_get_type_to_text
+Forms,tests/src/Forms/Components/TextInputTest.php,`url()`,can set `url()`,unit,,ported,,crates/forms/tests/components/text_input.rs::can_set_url
 Forms,tests/src/Forms/Components/TextInputTest.php,browser interactions,can render and type in `TextInput` in the browser,browser,,pending,,
 Forms,tests/src/Forms/Components/TextInputTest.php,browser interactions,preserves focus and selection when revealing a password in the browser,browser,,pending,,
 Forms,tests/src/Forms/Components/TextInputTest.php,browser interactions,preserves focus when revealing a password with responsive actions in the browser,browser,yes,pending,,
