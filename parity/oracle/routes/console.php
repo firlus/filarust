@@ -26,7 +26,7 @@ Artisan::command('oracle:dump {fixture?}', function (?string $fixture = null): v
             $class::seed();
         }
         $component = Livewire\Livewire::test($class);
-        $renders = [['step' => null, 'html' => $component->html(), 'data' => $component->instance()->data ?? null, 'errors' => [], 'state' => $component->snapshot['data'], 'effects' => $component->effects]];
+        $renders = [['step' => null, 'html' => $component->html(), 'data' => $component->instance()->data ?? null, 'errors' => [], 'state' => $component->snapshot['data'], 'effects' => $component->effects, 'memo' => $component->snapshot['memo']]];
 
         foreach ($class::steps() as $step) {
             foreach ($step['set'] ?? [] as $path => $value) {
@@ -43,6 +43,7 @@ Artisan::command('oracle:dump {fixture?}', function (?string $fixture = null): v
                 'errors' => $component->errors()->toArray(),
                 'state' => $component->snapshot['data'],
                 'effects' => $component->effects,
+                'memo' => $component->snapshot['memo'],
             ];
         }
 
