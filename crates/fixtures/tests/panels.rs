@@ -103,7 +103,7 @@ fn snapshot_in(page: &str) -> String {
 
 /// Sends one Livewire update as the browser would, in the session of `previous`.
 async fn update(app: &Application, previous: &TestResponse, snapshot: &str, updates: Value, method: &str) -> TestResponse {
-    app.post("/livewire/update")
+    app.post("/livewire/update").header("X-Livewire", "true")
         .with_cookies_from(previous)
         .json(json!({ "components": [{ "snapshot": snapshot, "updates": updates, "calls": [{ "method": method, "params": [] }] }] }))
         .await
@@ -195,7 +195,7 @@ async fn the_browser_cannot_point_the_login_page_at_another_panel(app: Applicati
     )
     .await;
 
-    response.assert_status(403);
+    response.assert_status(419);
     app.get("/team/staff").with_cookies_from(&login).await.assert_redirect_to("/team/staff/login");
 
     Ok(())
