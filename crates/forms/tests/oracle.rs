@@ -4,6 +4,7 @@
 use filarust_fixtures::models::{Post, User};
 use filarust_forms::{Select, TextInput};
 use filarust_parity::{assert_same_html, golden, normalize};
+use filarust_schemas::actions::{self, Action, HasActions, MountedAction};
 use filarust_schemas::{Get, Schema, components};
 use livewire::Effects;
 use laravel::foundation::ApplicationBuilder;
@@ -150,9 +151,62 @@ impl Component for SelectHost {
     }
 }
 
+/// PHP: `App\Oracle\ActionHost`.
+#[derive(Default, Serialize, Deserialize)]
+#[serde(rename_all = "camelCase")]
+struct ActionHost {
+    saved: Option<String>,
+    mounted_actions: Vec<MountedAction>,
+}
+
+impl HasActions for ActionHost {
+    fn actions(&self) -> Vec<Action> {
+        vec![Action::make("rename").schema(components![TextInput::make("name").required()])]
+    }
+
+    fn mounted_actions(&self) -> &[MountedAction] {
+        &self.mounted_actions
+    }
+
+    fn mounted_actions_mut(&mut self) -> &mut Vec<MountedAction> {
+        &mut self.mounted_actions
+    }
+
+    async fn call_action(&mut self, name: &str, data: Map<String, Value>, _: &mut Effects) -> laravel::Result<()> {
+        match name {
+            "rename" => self.saved = data["name"].as_str().map(str::to_owned),
+            _ => return Err(livewire::unknown_method(Self::NAME, name)),
+        }
+
+        Ok(())
+    }
+}
+
+impl Component for ActionHost {
+    const NAME: &'static str = "app.oracle.action-host";
+
+    async fn render(&self, context: &Context<'_>) -> laravel::Result<Html> {
+        let livewire = filarust_schemas::Livewire::new(context, self)?;
+
+        Ok(Html::raw(format!(
+            r#"<div>{}<span data-testid="saved">{}</span>{}</div>"#,
+            self.action("rename")?.to_html(),
+            self.saved.as_deref().unwrap_or_default(),
+            actions::modals(self, &livewire).await?,
+        )))
+    }
+
+    async fn call(&mut self, method: &str, params: &[Value], effects: &mut Effects) -> laravel::Result<Value> {
+        match actions::handle(self, method, params, effects).await {
+            Some(result) => result,
+            None => Err(livewire::unknown_method(Self::NAME, method)),
+        }
+    }
+}
+
 fn configure() -> ApplicationBuilder {
     let app = Application::configure().for_testing(env!("CARGO_MANIFEST_DIR")).with_providers(|providers| {
-        providers.add(LivewireServiceProvider::new().component::<TextInputHost>().component::<ClosureHost>().component::<ValidationHost>().component::<SelectHost>());
+        providers.add(LivewireServiceProvider::new().component::<TextInputHost>().component::<ClosureHost>().component::<ValidationHost>().component::<SelectHost>().component::<ActionHost>());
     });
 
     filarust_fixtures::with_database(app)
@@ -244,6 +298,54 @@ async fn the_database_closure_hides_the_field_when_there_are_too_few_users(_app:
     User::factory().create().await?;
 
     livewire::testing::test(SelectHost::default()).await?.assert_dont_see("for=\"form.title\"").assert_see("for=\"form.author_id\"");
+
+    Ok(())
+}
+
+/// The effects of the component's last request with its id as `{id}`, as the golden files have them.
+fn effects_of<C: Component>(component: &Testable<C>) -> Value {
+    serde_json::from_str(&component.effects().to_string().replace(component.id(), "{id}")).unwrap()
+}
+
+/// A partial from the component's last request, in canonical form.
+fn partial_of<C: Component>(component: &Testable<C>, name: &str) -> String {
+    let html = component.effects()["partials"][name].as_str().unwrap_or_else(|| panic!("no partial `{name}` was sent"));
+    normalize(html, component.id())
+}
+
+#[laravel::test(app = create)]
+async fn an_action_with_a_modal_form_behaves_like_filament(_app: Application) -> laravel::Result<()> {
+    let golden = golden("ActionHost");
+    assert_eq!(golden.name, ActionHost::NAME);
+    let [first, mounted, invalid, called] = golden.renders.as_slice() else { panic!("expected four renders") };
+
+    // The trigger button and an empty modal container.
+    let component = livewire::testing::test(ActionHost::default()).await?;
+    assert_same_html(&normalize(component.html(), component.id()), &first.html);
+
+    // Mounting sends only the modals, as a partial, and tells the browser to open the modal.
+    let component = component.call("mountAction", [json!("rename")]).await?;
+    assert_same_html(&partial_of(&component, "action-modals"), &mounted.partial("action-modals"));
+    assert_eq!(effects_of(&component)["dispatches"], mounted.dispatches());
+    assert!(component.effects().get("html").is_none());
+    assert_eq!(component.get("mountedActions.0.data"), Some(mounted.state["mountedActions"][0]["data"].clone()));
+    assert_eq!(component.get("mountedActions.0.name"), Some(json!("rename")));
+
+    // Submitting the empty form re-sends that one modal with its error.
+    let component = component.call("callMountedAction", []).await?;
+    assert_same_html(&partial_of(&component, "action-modals.0"), &invalid.partial("action-modals.0"));
+    assert_eq!(effects_of(&component)["dispatches"], invalid.dispatches());
+    assert_eq!(component.errors(), &invalid.errors);
+    assert!(component.effects().get("html").is_none());
+    assert_eq!(component.get("saved"), Some(Value::Null));
+
+    // A valid form runs the action, closes the modal and renders the whole component again.
+    let component = component.set("mountedActions.0.data.name", "Michi").await?.call("callMountedAction", []).await?;
+    assert_same_html(&normalize(component.html(), component.id()), &called.html);
+    assert_eq!(effects_of(&component)["dispatches"], called.dispatches());
+    assert_eq!(component.errors(), &called.errors);
+    assert_eq!(component.get("saved"), Some(called.state["saved"].clone()));
+    assert_eq!(component.get("mountedActions"), Some(json!([])));
 
     Ok(())
 }

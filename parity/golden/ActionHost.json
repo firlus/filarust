@@ -1,0 +1,363 @@
+{
+    "fixture": "ActionHost",
+    "name": "app.oracle.action-host",
+    "id": "pTc358QNQYsLlnAAA4Yk",
+    "filament": "v5.12.4",
+    "livewire": "v4.4.10",
+    "renders": [
+        {
+            "step": null,
+            "html": "<div wire:key=\"lw-1094909501-0\" wire:snapshot=\"{&quot;data&quot;:{&quot;saved&quot;:null,&quot;mountedActions&quot;:[[],{&quot;s&quot;:&quot;arr&quot;}],&quot;defaultAction&quot;:null,&quot;defaultActionArguments&quot;:null,&quot;defaultActionContext&quot;:null,&quot;defaultTableAction&quot;:null,&quot;defaultTableActionRecord&quot;:null,&quot;defaultTableActionArguments&quot;:null,&quot;defaultActionComponent&quot;:null,&quot;hasDefaultActionMounted&quot;:false,&quot;hasDefaultTableActionMounted&quot;:false,&quot;componentFileAttachments&quot;:[[],{&quot;s&quot;:&quot;arr&quot;}],&quot;areSchemaStateUpdateHooksDisabledForTesting&quot;:false,&quot;discoveredSchemaNames&quot;:[[],{&quot;s&quot;:&quot;arr&quot;}],&quot;loadedLazySchemas&quot;:[[],{&quot;s&quot;:&quot;arr&quot;}]},&quot;memo&quot;:{&quot;id&quot;:&quot;pTc358QNQYsLlnAAA4Yk&quot;,&quot;name&quot;:&quot;app.oracle.action-host&quot;,&quot;filamentPanel&quot;:false,&quot;filamentTenant&quot;:false,&quot;filamentConfiguration&quot;:false,&quot;path&quot;:&quot;livewire-unit-test-endpoint\\/rwslmH56ICD6YVMJyNdX&quot;,&quot;method&quot;:&quot;GET&quot;,&quot;origin&quot;:&quot;http:\\/\\/localhost:8000&quot;,&quot;route&quot;:{&quot;uri&quot;:&quot;livewire-unit-test-endpoint\\/rwslmH56ICD6YVMJyNdX&quot;,&quot;domain&quot;:null},&quot;release&quot;:&quot;a-a-a&quot;,&quot;children&quot;:[],&quot;scripts&quot;:[],&quot;assets&quot;:[],&quot;errors&quot;:[],&quot;locale&quot;:&quot;en&quot;,&quot;islands&quot;:[]},&quot;checksum&quot;:&quot;ef7cef17a94ab31e8b04f21cc43727e270d58e7524d77eb0276aa7f7b45fc36a&quot;}\" wire:effects=\"{&quot;partials&quot;:[],&quot;url&quot;:{&quot;defaultAction&quot;:{&quot;as&quot;:&quot;action&quot;,&quot;use&quot;:&quot;replace&quot;,&quot;alwaysShow&quot;:false,&quot;except&quot;:null},&quot;defaultActionArguments&quot;:{&quot;as&quot;:&quot;actionArguments&quot;,&quot;use&quot;:&quot;replace&quot;,&quot;alwaysShow&quot;:false,&quot;except&quot;:null},&quot;defaultActionContext&quot;:{&quot;as&quot;:&quot;actionContext&quot;,&quot;use&quot;:&quot;replace&quot;,&quot;alwaysShow&quot;:false,&quot;except&quot;:null},&quot;defaultTableAction&quot;:{&quot;as&quot;:&quot;tableAction&quot;,&quot;use&quot;:&quot;replace&quot;,&quot;alwaysShow&quot;:false,&quot;except&quot;:null},&quot;defaultTableActionRecord&quot;:{&quot;as&quot;:&quot;tableActionRecord&quot;,&quot;use&quot;:&quot;replace&quot;,&quot;alwaysShow&quot;:false,&quot;except&quot;:null},&quot;defaultTableActionArguments&quot;:{&quot;as&quot;:&quot;tableActionArguments&quot;,&quot;use&quot;:&quot;replace&quot;,&quot;alwaysShow&quot;:false,&quot;except&quot;:null},&quot;defaultActionComponent&quot;:{&quot;as&quot;:&quot;actionComponent&quot;,&quot;use&quot;:&quot;replace&quot;,&quot;alwaysShow&quot;:false,&quot;except&quot;:null}}}\" wire:id=\"pTc358QNQYsLlnAAA4Yk\" wire:name=\"app.oracle.action-host\">\n        <!--[if BLOCK]><![endif]-->                <!--[if ENDBLOCK]><![endif]-->\n        \n        <button                                                            type=\"button\" wire:loading.attr=\"aria-disabled\" wire:loading.class=\"fi-disabled\" class=\"fi-ac-btn-action fi-btn fi-size-md  fi-color fi-color-primary fi-bg-color-400 hover:fi-bg-color-300 dark:fi-bg-color-600 dark:hover:fi-bg-color-500 fi-text-color-900 hover:fi-text-color-800 dark:fi-text-color-950 dark:hover:fi-text-color-950\" wire:click=\"mountAction('rename')\"        >\n            <!--[if BLOCK]><![endif]-->                            <!--[if BLOCK]><![endif]-->                <svg viewBox=\"0 0 24 24\" xmlns=\"http://www.w3.org/2000/svg\" aria-hidden=\"true\" wire:loading.class.delay.default=\"fi-loading\" wire:target=\"mountAction('rename')\" class=\"fi-icon fi-loading-indicator fi-size-md fi-loading-indicator-default\"></svg>                <!--[if ENDBLOCK]><![endif]-->                <!--[if BLOCK]><![endif]-->                                <!--[if ENDBLOCK]><![endif]-->                                        <!--[if ENDBLOCK]><![endif]-->\n            <!--[if BLOCK]><![endif]-->                                                Rename                            \n                        <!--[if ENDBLOCK]><![endif]-->\n            <!--[if BLOCK]><![endif]-->                        <!--[if ENDBLOCK]><![endif]-->\n                    </button>\n\n        \n        <span data-testid=\"saved\"></span><!--[if BLOCK]><![endif]-->    <div\n        wire:partial=\"action-modals\"\n        x-data=\"filamentActionModals({\n                    livewireId: 'pTc358QNQYsLlnAAA4Yk',\n                })\"\n        style=\"height: 0\"\n    >\n        <!--[if BLOCK]><![endif]--><!--[if ENDBLOCK]><![endif]-->    </div>\n\n    <!--[if BLOCK]><![endif]--><!--[if ENDBLOCK]><![endif]-->\n    <!--[if ENDBLOCK]><![endif]--></div>",
+            "data": null,
+            "errors": [],
+            "state": {
+                "saved": null,
+                "mountedActions": [
+                    [],
+                    {
+                        "s": "arr"
+                    }
+                ],
+                "defaultAction": null,
+                "defaultActionArguments": null,
+                "defaultActionContext": null,
+                "defaultTableAction": null,
+                "defaultTableActionRecord": null,
+                "defaultTableActionArguments": null,
+                "defaultActionComponent": null,
+                "hasDefaultActionMounted": false,
+                "hasDefaultTableActionMounted": false,
+                "componentFileAttachments": [
+                    [],
+                    {
+                        "s": "arr"
+                    }
+                ],
+                "areSchemaStateUpdateHooksDisabledForTesting": false,
+                "discoveredSchemaNames": [
+                    [],
+                    {
+                        "s": "arr"
+                    }
+                ],
+                "loadedLazySchemas": [
+                    [],
+                    {
+                        "s": "arr"
+                    }
+                ]
+            },
+            "effects": {
+                "partials": [],
+                "url": {
+                    "defaultAction": {
+                        "as": "action",
+                        "use": "replace",
+                        "alwaysShow": false,
+                        "except": null
+                    },
+                    "defaultActionArguments": {
+                        "as": "actionArguments",
+                        "use": "replace",
+                        "alwaysShow": false,
+                        "except": null
+                    },
+                    "defaultActionContext": {
+                        "as": "actionContext",
+                        "use": "replace",
+                        "alwaysShow": false,
+                        "except": null
+                    },
+                    "defaultTableAction": {
+                        "as": "tableAction",
+                        "use": "replace",
+                        "alwaysShow": false,
+                        "except": null
+                    },
+                    "defaultTableActionRecord": {
+                        "as": "tableActionRecord",
+                        "use": "replace",
+                        "alwaysShow": false,
+                        "except": null
+                    },
+                    "defaultTableActionArguments": {
+                        "as": "tableActionArguments",
+                        "use": "replace",
+                        "alwaysShow": false,
+                        "except": null
+                    },
+                    "defaultActionComponent": {
+                        "as": "actionComponent",
+                        "use": "replace",
+                        "alwaysShow": false,
+                        "except": null
+                    }
+                }
+            }
+        },
+        {
+            "step": {
+                "call": [
+                    "mountAction",
+                    [
+                        "rename"
+                    ]
+                ]
+            },
+            "html": "<div wire:key=\"lw-1094909501-0\" wire:snapshot=\"\" wire:effects=\"\" wire:id=\"pTc358QNQYsLlnAAA4Yk\" wire:name=\"app.oracle.action-host\">\n        <!--[if BLOCK]><![endif]-->                <!--[if ENDBLOCK]><![endif]-->\n        \n        <button                                                            type=\"button\" wire:loading.attr=\"aria-disabled\" wire:loading.class=\"fi-disabled\" class=\"fi-ac-btn-action fi-btn fi-size-md  fi-color fi-color-primary fi-bg-color-400 hover:fi-bg-color-300 dark:fi-bg-color-600 dark:hover:fi-bg-color-500 fi-text-color-900 hover:fi-text-color-800 dark:fi-text-color-950 dark:hover:fi-text-color-950\" wire:click=\"mountAction('rename')\"        >\n            <!--[if BLOCK]><![endif]-->                            <!--[if BLOCK]><![endif]-->                <svg viewBox=\"0 0 24 24\" xmlns=\"http://www.w3.org/2000/svg\" aria-hidden=\"true\" wire:loading.class.delay.default=\"fi-loading\" wire:target=\"mountAction('rename')\" class=\"fi-icon fi-loading-indicator fi-size-md fi-loading-indicator-default\"></svg>                <!--[if ENDBLOCK]><![endif]-->                <!--[if BLOCK]><![endif]-->                                <!--[if ENDBLOCK]><![endif]-->                                        <!--[if ENDBLOCK]><![endif]-->\n            <!--[if BLOCK]><![endif]-->                                                Rename                            \n                        <!--[if ENDBLOCK]><![endif]-->\n            <!--[if BLOCK]><![endif]-->                        <!--[if ENDBLOCK]><![endif]-->\n                    </button>\n\n        \n        <span data-testid=\"saved\"></span><!--[if BLOCK]><![endif]-->    <div\n        wire:partial=\"action-modals\"\n        x-data=\"filamentActionModals({\n                    livewireId: 'pTc358QNQYsLlnAAA4Yk',\n                })\"\n        style=\"height: 0\"\n    >\n        <!--[if BLOCK]><![endif]--><!--[if ENDBLOCK]><![endif]-->    </div>\n\n    <!--[if BLOCK]><![endif]--><!--[if ENDBLOCK]><![endif]-->\n    <!--[if ENDBLOCK]><![endif]--></div>",
+            "data": null,
+            "errors": [],
+            "state": {
+                "saved": null,
+                "mountedActions": [
+                    [
+                        [
+                            {
+                                "name": "rename",
+                                "arguments": [
+                                    [],
+                                    {
+                                        "s": "arr"
+                                    }
+                                ],
+                                "context": [
+                                    [],
+                                    {
+                                        "s": "arr"
+                                    }
+                                ],
+                                "data": [
+                                    {
+                                        "name": null
+                                    },
+                                    {
+                                        "s": "arr"
+                                    }
+                                ],
+                                "hasUnsavedChangesAlert": true
+                            },
+                            {
+                                "s": "arr"
+                            }
+                        ]
+                    ],
+                    {
+                        "s": "arr"
+                    }
+                ],
+                "defaultAction": null,
+                "defaultActionArguments": null,
+                "defaultActionContext": null,
+                "defaultTableAction": null,
+                "defaultTableActionRecord": null,
+                "defaultTableActionArguments": null,
+                "defaultActionComponent": null,
+                "hasDefaultActionMounted": false,
+                "hasDefaultTableActionMounted": false,
+                "componentFileAttachments": [
+                    [],
+                    {
+                        "s": "arr"
+                    }
+                ],
+                "areSchemaStateUpdateHooksDisabledForTesting": false,
+                "discoveredSchemaNames": [
+                    [],
+                    {
+                        "s": "arr"
+                    }
+                ],
+                "loadedLazySchemas": [
+                    [],
+                    {
+                        "s": "arr"
+                    }
+                ]
+            },
+            "effects": {
+                "returns": [
+                    null
+                ],
+                "partials": {
+                    "action-modals": "<!--[if BLOCK]><![endif]-->    <div\n        wire:partial=\"action-modals\"\n        x-data=\"filamentActionModals({\n                    livewireId: 'pTc358QNQYsLlnAAA4Yk',\n                })\"\n        style=\"height: 0\"\n    >\n        <!--[if BLOCK]><![endif]-->            <!--[if BLOCK]><![endif]-->                <!--[if BLOCK]><![endif]--><!--[if ENDBLOCK]><![endif]-->\n<!--[if BLOCK]><![endif]--><!--[if ENDBLOCK]><![endif]-->\n<div wire:partial=\"action-modals.0\"\n                aria-labelledby=\"fi-pTc358QNQYsLlnAAA4Yk-action-0.heading\"\n        aria-modal=\"true\"\n    id=\"fi-pTc358QNQYsLlnAAA4Yk-action-0\"\n    role=\"dialog\"\n    tabindex=\"-1\"\n    x-data=\"filamentModal({\n                id: 'fi-pTc358QNQYsLlnAAA4Yk-action-0',\n                isScrollLocked: true,\n                shouldRestoreFocus: false,\n            })\"\n            data-fi-modal-id=\"fi-pTc358QNQYsLlnAAA4Yk-action-0\"\n        x-on:close-modal.window=\"handleCloseEvent($event, 'fi-pTc358QNQYsLlnAAA4Yk-action-0')\"\n        x-on:close-modal-quietly.window=\"handleCloseQuietlyEvent($event, 'fi-pTc358QNQYsLlnAAA4Yk-action-0')\"\n        x-on:open-modal.window=\"handleOpenEvent($event, 'fi-pTc358QNQYsLlnAAA4Yk-action-0')\"\n        x-bind:class=\"{\n        'fi-modal-open': isOpen,\n    }\"\n    x-cloak\n    x-show=\"isOpen\"\n    class=\"fi-modal fi-absolute-positioning-context\" wire:key=\"pTc358QNQYsLlnAAA4Yk.actions.rename.modal\" x-on:modal-closed=\"if ($event.detail.id === &#039;fi-pTc358QNQYsLlnAAA4Yk-action-0&#039;) $wire.unmountAction(false)\"\n>\n    <!--[if BLOCK]><![endif]-->        <div\n            aria-hidden=\"true\"\n            x-show=\"isOpen\"\n            x-transition.duration.300ms.opacity\n            class=\"fi-modal-close-overlay\"\n        ></div>\n    <!--[if ENDBLOCK]><![endif]-->\n    <div\n                    tabindex=\"-1\"\n                            x-on:click.self=\"$dispatch(&#039;close-modal&#039;, { id: &#039;fi-pTc358QNQYsLlnAAA4Yk-action-0&#039; })\"\n                            x-trap.noreturn=\"isTrapActive\"\n                class=\"fi-modal-window-ctn fi-clickable\"\n    >\n        <form\n                            x-on:keydown.window.escape=\"isTopmost() && $dispatch(&#039;close-modal&#039;, { id: &#039;fi-pTc358QNQYsLlnAAA4Yk-action-0&#039; })\"\n                        x-show=\"isWindowVisible\"\n            x-transition:enter=\"fi-transition-enter\"\n            x-transition:leave=\"fi-transition-leave\"\n                            x-transition:enter-start=\"fi-transition-enter-start\"\n                x-transition:enter-end=\"fi-transition-enter-end\"\n                x-transition:leave-start=\"fi-transition-leave-start\"\n                x-transition:leave-end=\"fi-transition-leave-end\"\n                                        wire:submit.prevent=\"callMountedAction\"\n                                        wire:key=\"pTc358QNQYsLlnAAA4Yk.modal.fi-pTc358QNQYsLlnAAA4Yk-action-0.window\"\n                                    class=\"fi-modal-window fi-modal-window-has-close-btn fi-modal-window-has-content fi-modal-window-has-footer fi-align-start fi-width-4xl\"\n        >\n            <!--[if BLOCK]><![endif]-->                <div\n                                            wire:key=\"pTc358QNQYsLlnAAA4Yk.modal.fi-pTc358QNQYsLlnAAA4Yk-action-0.header\"\n                                        class=\"fi-modal-header\"\n                >\n                    <!--[if BLOCK]><![endif]-->                        \n                        <button\n                class=\"fi-icon-btn fi-size-md fi-modal-close-btn\" title=\"Close\" aria-label=\"Close\" tabindex=\"-1\" type=\"button\" wire:loading.attr=\"aria-disabled\" wire:loading.class=\"fi-disabled\" x-on:click=\"$dispatch(&#039;close-modal&#039;, { id: &#039;fi-pTc358QNQYsLlnAAA4Yk-action-0&#039; })\"\n>\n    <!--[if BLOCK]><![endif]--><!--[if ENDBLOCK]><![endif]-->\n    <svg class=\"fi-icon fi-size-lg\" xmlns=\"http://www.w3.org/2000/svg\" fill=\"none\" viewBox=\"0 0 24 24\" stroke-width=\"1.5\" stroke=\"currentColor\" aria-hidden=\"true\" data-slot=\"icon\">\n  <path stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M6 18 18 6M6 6l12 12\"/>\n</svg>\n\n    <!--[if BLOCK]><![endif]--><!--[if ENDBLOCK]><![endif]--></button>\n                    <!--[if ENDBLOCK]><![endif]-->\n                    <!--[if BLOCK]><![endif]-->                        <!--[if BLOCK]><![endif]--><!--[if ENDBLOCK]><![endif]-->\n                        <div>\n                            <!--[if BLOCK]><![endif]--><!--[if ENDBLOCK]><![endif]-->\n                            <h2\n                                                                    id=\"fi-pTc358QNQYsLlnAAA4Yk-action-0.heading\"\n                                                                class=\"fi-modal-heading\"\n                            >\n                                Rename\n                            </h2>\n\n                            <!--[if BLOCK]><![endif]--><!--[if ENDBLOCK]><![endif]-->                        </div>\n                    <!--[if ENDBLOCK]><![endif]-->                </div>\n            <!--[if ENDBLOCK]><![endif]-->\n            <!--[if BLOCK]><![endif]-->                <div\n                                            wire:key=\"pTc358QNQYsLlnAAA4Yk.modal.fi-pTc358QNQYsLlnAAA4Yk-action-0.content\"\n                                        class=\"fi-modal-content\"\n                >\n                    <!--[if BLOCK]><![endif]-->        \n\n        \n        <div x-data=\"filamentSchema({ livewireId: 'pTc358QNQYsLlnAAA4Yk', schemaKey: 'mountedActionSchema0' })\" x-on:form-validation-error.window=\"handleFormValidationError\" x-on:reset-schema-component-state.window=\"handleClientSideStateReset\" class=\"fi-grid  fi-sc  fi-sc-has-gap\" style=\"--cols-default: repeat(1, minmax(0, 1fr));\">\n                                                \n        <div                                        wire:partial=\"schema-component::mountedActionSchema0.name\"\n                                        x-data=\"filamentSchemaComponent(JSON.parse('{\\u0022key\\u0022:\\u0022mountedActionSchema0.name\\u0022,\\u0022exposedMethods\\u0022:[],\\u0022path\\u0022:\\u0022mountedActions.0.data.name\\u0022,\\u0022containerPath\\u0022:\\u0022mountedActions.0.data\\u0022}'))\"\n                                                        wire:key=\"pTc358QNQYsLlnAAA4Yk.mountedActionSchema0.name\" class=\"fi-grid-col\" style=\"--col-span-default: span 1 / span 1;\"        >\n                            <div\n                    class=\"fi-sc-component\"\n                >\n                    \n        <div data-field-wrapper class=\"fi-fo-field\">\n            \n                            <div\n                    class=\"fi-fo-field-label-col\"                >\n                    \n                    <div\n                        class=\"fi-fo-field-label-ctn\"                    >\n                        \n                                                    <label                                                                    for=\"mountedActionSchema0.name\"\n                                                                class=\"fi-fo-field-label\"\n                            >\n                                \n                                                                    <span class=\"fi-fo-field-label-content\">\n                                        Name<sup aria-hidden=\"true\" class=\"fi-fo-field-label-required-mark\">*</sup>                                                                            </span>\n                                \n                                                            </label>\n                        \n                                            </div>\n\n                                    </div>\n            \n                            <div class=\"fi-fo-field-content-col\">\n                    \n                                            \n        <div x-on:focus-input.stop=\"$el.querySelector('input')?.focus()\" class=\"fi-fo-text-input fi-input-wrp\">\n            \n                        <div class=\"fi-input-wrp-content-ctn\">\n                \n        <input id=\"mountedActionSchema0.name\" required=\"required\" type=\"text\" wire:model=\"mountedActions.0.data.name\" class=\"fi-input\" />\n\n        \n                    </div>\n\n                    </div>\n\n                            \n                    \n                                    </div>\n            \n                    </div>\n\n                        </div>\n                    </div>\n\n                                            </div>\n\n        \n\n        \n    <!--[if ENDBLOCK]><![endif]-->\n                </div>\n            <!--[if ENDBLOCK]><![endif]-->\n            <!--[if BLOCK]><![endif]-->                <div\n                                            wire:key=\"pTc358QNQYsLlnAAA4Yk.modal.fi-pTc358QNQYsLlnAAA4Yk-action-0.footer\"\n                                        class=\"fi-modal-footer fi-align-start\"\n                >\n                    <!--[if BLOCK]><![endif]-->                        <div class=\"fi-modal-footer-actions\">\n                            <!--[if BLOCK]><![endif]-->                                <!--[if BLOCK]><![endif]-->                                    \n        <!--[if BLOCK]><![endif]-->                <!--[if ENDBLOCK]><![endif]-->\n        \n        <button                                                                x-data=\"filamentFormButton\"\n                x-bind:class=\"{ 'fi-processing': isProcessing }\"\n                x-bind:aria-busy=\"isProcessing\"\n                        type=\"submit\" wire:loading.class=\"fi-disabled\" wire:loading.class.delay.default=\"fi-loading\" wire:target=\"callMountedAction\" x-bind:aria-disabled=\"isProcessing || isLoading || isDisabled\" class=\"fi-ac-btn-action fi-btn fi-size-md  fi-color fi-color-primary fi-bg-color-400 hover:fi-bg-color-300 dark:fi-bg-color-600 dark:hover:fi-bg-color-500 fi-text-color-900 hover:fi-text-color-800 dark:fi-text-color-950 dark:hover:fi-text-color-950\"        >\n            <!--[if BLOCK]><![endif]-->                            <!--[if BLOCK]><![endif]-->                <svg viewBox=\"0 0 24 24\" xmlns=\"http://www.w3.org/2000/svg\" aria-hidden=\"true\" class=\"fi-icon fi-loading-indicator fi-size-md fi-loading-indicator-default\"></svg>                <!--[if ENDBLOCK]><![endif]-->                <!--[if BLOCK]><![endif]-->                                <!--[if ENDBLOCK]><![endif]-->                <svg viewBox=\"0 0 24 24\" xmlns=\"http://www.w3.org/2000/svg\" aria-hidden=\"true\" class=\"fi-btn-processing-indicator fi-icon fi-loading-indicator fi-size-md fi-loading-indicator-default\" x-cloak=\"x-cloak\" x-show=\"isProcessing\"></svg>                        <!--[if ENDBLOCK]><![endif]-->\n            <!--[if BLOCK]><![endif]-->                                                <span x-show=\"! isProcessing\">\n                        Submit                    </span>\n                            \n                            <span\n                    x-cloak\n                    x-show=\"isProcessing\"\n                    x-text=\"processingMessage\"\n                ></span>\n                        <!--[if ENDBLOCK]><![endif]-->\n            <!--[if BLOCK]><![endif]-->                        <!--[if ENDBLOCK]><![endif]-->\n                    </button>\n\n        \n        \n                                                                    \n        <!--[if BLOCK]><![endif]-->                <!--[if ENDBLOCK]><![endif]-->\n        \n        <button                                                            type=\"button\" wire:loading.attr=\"aria-disabled\" wire:loading.class=\"fi-disabled\" class=\"fi-ac-btn-action fi-btn fi-size-md\" x-on:click=\"close()\"        >\n            <!--[if BLOCK]><![endif]-->                            <!--[if BLOCK]><![endif]-->                                <!--[if ENDBLOCK]><![endif]-->                <!--[if BLOCK]><![endif]-->                                <!--[if ENDBLOCK]><![endif]-->                                        <!--[if ENDBLOCK]><![endif]-->\n            <!--[if BLOCK]><![endif]-->                                                Cancel                            \n                        <!--[if ENDBLOCK]><![endif]-->\n            <!--[if BLOCK]><![endif]-->                        <!--[if ENDBLOCK]><![endif]-->\n                    </button>\n\n        \n        \n                                <!--[if ENDBLOCK]><![endif]-->                            <!--[if ENDBLOCK]><![endif]-->                        </div>\n                    <!--[if ENDBLOCK]><![endif]-->                </div>\n            <!--[if ENDBLOCK]><![endif]-->        </form>\n    </div>\n</div>\n\n<!--[if BLOCK]><![endif]--><!--[if ENDBLOCK]><![endif]-->\n<!--[if BLOCK]><![endif]--><!--[if ENDBLOCK]><![endif]-->\n            <!--[if ENDBLOCK]><![endif]-->        <!--[if ENDBLOCK]><![endif]-->    </div>\n\n    <!--[if BLOCK]><![endif]--><!--[if ENDBLOCK]><![endif]-->\n    <!--[if ENDBLOCK]><![endif]-->"
+                },
+                "dispatches": [
+                    {
+                        "name": "sync-action-modals",
+                        "params": {
+                            "id": "pTc358QNQYsLlnAAA4Yk",
+                            "newActionNestingIndex": 0,
+                            "shouldOverlayParentActions": false
+                        }
+                    }
+                ]
+            }
+        },
+        {
+            "step": {
+                "call": [
+                    "callMountedAction",
+                    []
+                ]
+            },
+            "html": "<div wire:key=\"lw-1094909501-0\" wire:snapshot=\"\" wire:effects=\"\" wire:id=\"pTc358QNQYsLlnAAA4Yk\" wire:name=\"app.oracle.action-host\">\n        <!--[if BLOCK]><![endif]-->                <!--[if ENDBLOCK]><![endif]-->\n        \n        <button                                                            type=\"button\" wire:loading.attr=\"aria-disabled\" wire:loading.class=\"fi-disabled\" class=\"fi-ac-btn-action fi-btn fi-size-md  fi-color fi-color-primary fi-bg-color-400 hover:fi-bg-color-300 dark:fi-bg-color-600 dark:hover:fi-bg-color-500 fi-text-color-900 hover:fi-text-color-800 dark:fi-text-color-950 dark:hover:fi-text-color-950\" wire:click=\"mountAction('rename')\"        >\n            <!--[if BLOCK]><![endif]-->                            <!--[if BLOCK]><![endif]-->                <svg viewBox=\"0 0 24 24\" xmlns=\"http://www.w3.org/2000/svg\" aria-hidden=\"true\" wire:loading.class.delay.default=\"fi-loading\" wire:target=\"mountAction('rename')\" class=\"fi-icon fi-loading-indicator fi-size-md fi-loading-indicator-default\"></svg>                <!--[if ENDBLOCK]><![endif]-->                <!--[if BLOCK]><![endif]-->                                <!--[if ENDBLOCK]><![endif]-->                                        <!--[if ENDBLOCK]><![endif]-->\n            <!--[if BLOCK]><![endif]-->                                                Rename                            \n                        <!--[if ENDBLOCK]><![endif]-->\n            <!--[if BLOCK]><![endif]-->                        <!--[if ENDBLOCK]><![endif]-->\n                    </button>\n\n        \n        <span data-testid=\"saved\"></span><!--[if BLOCK]><![endif]-->    <div\n        wire:partial=\"action-modals\"\n        x-data=\"filamentActionModals({\n                    livewireId: 'pTc358QNQYsLlnAAA4Yk',\n                })\"\n        style=\"height: 0\"\n    >\n        <!--[if BLOCK]><![endif]--><!--[if ENDBLOCK]><![endif]-->    </div>\n\n    <!--[if BLOCK]><![endif]--><!--[if ENDBLOCK]><![endif]-->\n    <!--[if ENDBLOCK]><![endif]--></div>",
+            "data": null,
+            "errors": {
+                "mountedActions.0.data.name": [
+                    "The name field is required."
+                ]
+            },
+            "state": {
+                "saved": null,
+                "mountedActions": [
+                    [
+                        [
+                            {
+                                "name": "rename",
+                                "arguments": [
+                                    [],
+                                    {
+                                        "s": "arr"
+                                    }
+                                ],
+                                "context": [
+                                    [],
+                                    {
+                                        "s": "arr"
+                                    }
+                                ],
+                                "data": [
+                                    {
+                                        "name": null
+                                    },
+                                    {
+                                        "s": "arr"
+                                    }
+                                ],
+                                "hasUnsavedChangesAlert": true
+                            },
+                            {
+                                "s": "arr"
+                            }
+                        ]
+                    ],
+                    {
+                        "s": "arr"
+                    }
+                ],
+                "defaultAction": null,
+                "defaultActionArguments": null,
+                "defaultActionContext": null,
+                "defaultTableAction": null,
+                "defaultTableActionRecord": null,
+                "defaultTableActionArguments": null,
+                "defaultActionComponent": null,
+                "hasDefaultActionMounted": false,
+                "hasDefaultTableActionMounted": false,
+                "componentFileAttachments": [
+                    [],
+                    {
+                        "s": "arr"
+                    }
+                ],
+                "areSchemaStateUpdateHooksDisabledForTesting": false,
+                "discoveredSchemaNames": [
+                    [],
+                    {
+                        "s": "arr"
+                    }
+                ],
+                "loadedLazySchemas": [
+                    [],
+                    {
+                        "s": "arr"
+                    }
+                ]
+            },
+            "effects": {
+                "returns": [
+                    null
+                ],
+                "partials": {
+                    "action-modals.0": "<!--[if BLOCK]><![endif]--><!--[if ENDBLOCK]><![endif]-->\n<!--[if BLOCK]><![endif]--><!--[if ENDBLOCK]><![endif]-->\n<div wire:partial=\"action-modals.0\"\n                aria-labelledby=\"fi-pTc358QNQYsLlnAAA4Yk-action-0.heading\"\n        aria-modal=\"true\"\n    id=\"fi-pTc358QNQYsLlnAAA4Yk-action-0\"\n    role=\"dialog\"\n    tabindex=\"-1\"\n    x-data=\"filamentModal({\n                id: 'fi-pTc358QNQYsLlnAAA4Yk-action-0',\n                isScrollLocked: true,\n                shouldRestoreFocus: false,\n            })\"\n            data-fi-modal-id=\"fi-pTc358QNQYsLlnAAA4Yk-action-0\"\n        x-on:close-modal.window=\"handleCloseEvent($event, 'fi-pTc358QNQYsLlnAAA4Yk-action-0')\"\n        x-on:close-modal-quietly.window=\"handleCloseQuietlyEvent($event, 'fi-pTc358QNQYsLlnAAA4Yk-action-0')\"\n        x-on:open-modal.window=\"handleOpenEvent($event, 'fi-pTc358QNQYsLlnAAA4Yk-action-0')\"\n        x-bind:class=\"{\n        'fi-modal-open': isOpen,\n    }\"\n    x-cloak\n    x-show=\"isOpen\"\n    class=\"fi-modal fi-absolute-positioning-context\" wire:key=\"pTc358QNQYsLlnAAA4Yk.actions.rename.modal\" x-on:modal-closed=\"if ($event.detail.id === &#039;fi-pTc358QNQYsLlnAAA4Yk-action-0&#039;) $wire.unmountAction(false)\"\n>\n    <!--[if BLOCK]><![endif]-->        <div\n            aria-hidden=\"true\"\n            x-show=\"isOpen\"\n            x-transition.duration.300ms.opacity\n            class=\"fi-modal-close-overlay\"\n        ></div>\n    <!--[if ENDBLOCK]><![endif]-->\n    <div\n                    tabindex=\"-1\"\n                            x-on:click.self=\"$dispatch(&#039;close-modal&#039;, { id: &#039;fi-pTc358QNQYsLlnAAA4Yk-action-0&#039; })\"\n                            x-trap.noreturn=\"isTrapActive\"\n                class=\"fi-modal-window-ctn fi-clickable\"\n    >\n        <form\n                            x-on:keydown.window.escape=\"isTopmost() && $dispatch(&#039;close-modal&#039;, { id: &#039;fi-pTc358QNQYsLlnAAA4Yk-action-0&#039; })\"\n                        x-show=\"isWindowVisible\"\n            x-transition:enter=\"fi-transition-enter\"\n            x-transition:leave=\"fi-transition-leave\"\n                            x-transition:enter-start=\"fi-transition-enter-start\"\n                x-transition:enter-end=\"fi-transition-enter-end\"\n                x-transition:leave-start=\"fi-transition-leave-start\"\n                x-transition:leave-end=\"fi-transition-leave-end\"\n                                        wire:submit.prevent=\"callMountedAction\"\n                                        wire:key=\"pTc358QNQYsLlnAAA4Yk.modal.fi-pTc358QNQYsLlnAAA4Yk-action-0.window\"\n                                    class=\"fi-modal-window fi-modal-window-has-close-btn fi-modal-window-has-content fi-modal-window-has-footer fi-align-start fi-width-4xl\"\n        >\n            <!--[if BLOCK]><![endif]-->                <div\n                                            wire:key=\"pTc358QNQYsLlnAAA4Yk.modal.fi-pTc358QNQYsLlnAAA4Yk-action-0.header\"\n                                        class=\"fi-modal-header\"\n                >\n                    <!--[if BLOCK]><![endif]-->                        \n                        <button\n                class=\"fi-icon-btn fi-size-md fi-modal-close-btn\" title=\"Close\" aria-label=\"Close\" tabindex=\"-1\" type=\"button\" wire:loading.attr=\"aria-disabled\" wire:loading.class=\"fi-disabled\" x-on:click=\"$dispatch(&#039;close-modal&#039;, { id: &#039;fi-pTc358QNQYsLlnAAA4Yk-action-0&#039; })\"\n>\n    <!--[if BLOCK]><![endif]--><!--[if ENDBLOCK]><![endif]-->\n    <svg class=\"fi-icon fi-size-lg\" xmlns=\"http://www.w3.org/2000/svg\" fill=\"none\" viewBox=\"0 0 24 24\" stroke-width=\"1.5\" stroke=\"currentColor\" aria-hidden=\"true\" data-slot=\"icon\">\n  <path stroke-linecap=\"round\" stroke-linejoin=\"round\" d=\"M6 18 18 6M6 6l12 12\"/>\n</svg>\n\n    <!--[if BLOCK]><![endif]--><!--[if ENDBLOCK]><![endif]--></button>\n                    <!--[if ENDBLOCK]><![endif]-->\n                    <!--[if BLOCK]><![endif]-->                        <!--[if BLOCK]><![endif]--><!--[if ENDBLOCK]><![endif]-->\n                        <div>\n                            <!--[if BLOCK]><![endif]--><!--[if ENDBLOCK]><![endif]-->\n                            <h2\n                                                                    id=\"fi-pTc358QNQYsLlnAAA4Yk-action-0.heading\"\n                                                                class=\"fi-modal-heading\"\n                            >\n                                Rename\n                            </h2>\n\n                            <!--[if BLOCK]><![endif]--><!--[if ENDBLOCK]><![endif]-->                        </div>\n                    <!--[if ENDBLOCK]><![endif]-->                </div>\n            <!--[if ENDBLOCK]><![endif]-->\n            <!--[if BLOCK]><![endif]-->                <div\n                                            wire:key=\"pTc358QNQYsLlnAAA4Yk.modal.fi-pTc358QNQYsLlnAAA4Yk-action-0.content\"\n                                        class=\"fi-modal-content\"\n                >\n                    <!--[if BLOCK]><![endif]-->        \n\n        \n        <div x-data=\"filamentSchema({ livewireId: 'pTc358QNQYsLlnAAA4Yk', schemaKey: 'mountedActionSchema0' })\" x-on:form-validation-error.window=\"handleFormValidationError\" x-on:reset-schema-component-state.window=\"handleClientSideStateReset\" class=\"fi-grid  fi-sc  fi-sc-has-gap\" style=\"--cols-default: repeat(1, minmax(0, 1fr));\">\n                                                \n        <div                                        wire:partial=\"schema-component::mountedActionSchema0.name\"\n                                        x-data=\"filamentSchemaComponent(JSON.parse('{\\u0022key\\u0022:\\u0022mountedActionSchema0.name\\u0022,\\u0022exposedMethods\\u0022:[],\\u0022path\\u0022:\\u0022mountedActions.0.data.name\\u0022,\\u0022containerPath\\u0022:\\u0022mountedActions.0.data\\u0022}'))\"\n                                                        wire:key=\"pTc358QNQYsLlnAAA4Yk.mountedActionSchema0.name\" class=\"fi-grid-col\" style=\"--col-span-default: span 1 / span 1;\"        >\n                            <div\n                    class=\"fi-sc-component\"\n                >\n                    \n        <div data-field-wrapper class=\"fi-fo-field\">\n            \n                            <div\n                    class=\"fi-fo-field-label-col\"                >\n                    \n                    <div\n                        class=\"fi-fo-field-label-ctn\"                    >\n                        \n                                                    <label                                                                    for=\"mountedActionSchema0.name\"\n                                                                class=\"fi-fo-field-label\"\n                            >\n                                \n                                                                    <span class=\"fi-fo-field-label-content\">\n                                        Name<sup aria-hidden=\"true\" class=\"fi-fo-field-label-required-mark\">*</sup>                                                                            </span>\n                                \n                                                            </label>\n                        \n                                            </div>\n\n                                    </div>\n            \n                            <div class=\"fi-fo-field-content-col\">\n                    \n                                            \n        <div x-on:focus-input.stop=\"$el.querySelector('input')?.focus()\" class=\"fi-fo-text-input fi-input-wrp fi-invalid\">\n            \n                        <div class=\"fi-input-wrp-content-ctn\">\n                \n        <input aria-describedby=\"mountedActionSchema0.name-error\" aria-invalid=\"true\" id=\"mountedActionSchema0.name\" required=\"required\" type=\"text\" wire:model=\"mountedActions.0.data.name\" class=\"fi-input\" />\n\n        \n                    </div>\n\n                    </div>\n\n                            \n                    \n                                            \n                                                    <p id=\"mountedActionSchema0.name-error\" data-validation-error class=\"fi-fo-field-wrp-error-message\">\n                                The name field is required.                            </p>\n                        \n                                                            </div>\n            \n                    </div>\n\n                        </div>\n                    </div>\n\n                                            </div>\n\n        \n\n        \n    <!--[if ENDBLOCK]><![endif]-->\n                </div>\n            <!--[if ENDBLOCK]><![endif]-->\n            <!--[if BLOCK]><![endif]-->                <div\n                                            wire:key=\"pTc358QNQYsLlnAAA4Yk.modal.fi-pTc358QNQYsLlnAAA4Yk-action-0.footer\"\n                                        class=\"fi-modal-footer fi-align-start\"\n                >\n                    <!--[if BLOCK]><![endif]-->                        <div class=\"fi-modal-footer-actions\">\n                            <!--[if BLOCK]><![endif]-->                                <!--[if BLOCK]><![endif]-->                                    \n        <!--[if BLOCK]><![endif]-->                <!--[if ENDBLOCK]><![endif]-->\n        \n        <button                                                                x-data=\"filamentFormButton\"\n                x-bind:class=\"{ 'fi-processing': isProcessing }\"\n                x-bind:aria-busy=\"isProcessing\"\n                        type=\"submit\" wire:loading.class=\"fi-disabled\" wire:loading.class.delay.default=\"fi-loading\" wire:target=\"callMountedAction\" x-bind:aria-disabled=\"isProcessing || isLoading || isDisabled\" class=\"fi-ac-btn-action fi-btn fi-size-md  fi-color fi-color-primary fi-bg-color-400 hover:fi-bg-color-300 dark:fi-bg-color-600 dark:hover:fi-bg-color-500 fi-text-color-900 hover:fi-text-color-800 dark:fi-text-color-950 dark:hover:fi-text-color-950\"        >\n            <!--[if BLOCK]><![endif]-->                            <!--[if BLOCK]><![endif]-->                <svg viewBox=\"0 0 24 24\" xmlns=\"http://www.w3.org/2000/svg\" aria-hidden=\"true\" class=\"fi-icon fi-loading-indicator fi-size-md fi-loading-indicator-default\"></svg>                <!--[if ENDBLOCK]><![endif]-->                <!--[if BLOCK]><![endif]-->                                <!--[if ENDBLOCK]><![endif]-->                <svg viewBox=\"0 0 24 24\" xmlns=\"http://www.w3.org/2000/svg\" aria-hidden=\"true\" class=\"fi-btn-processing-indicator fi-icon fi-loading-indicator fi-size-md fi-loading-indicator-default\" x-cloak=\"x-cloak\" x-show=\"isProcessing\"></svg>                        <!--[if ENDBLOCK]><![endif]-->\n            <!--[if BLOCK]><![endif]-->                                                <span x-show=\"! isProcessing\">\n                        Submit                    </span>\n                            \n                            <span\n                    x-cloak\n                    x-show=\"isProcessing\"\n                    x-text=\"processingMessage\"\n                ></span>\n                        <!--[if ENDBLOCK]><![endif]-->\n            <!--[if BLOCK]><![endif]-->                        <!--[if ENDBLOCK]><![endif]-->\n                    </button>\n\n        \n        \n                                                                    \n        <!--[if BLOCK]><![endif]-->                <!--[if ENDBLOCK]><![endif]-->\n        \n        <button                                                            type=\"button\" wire:loading.attr=\"aria-disabled\" wire:loading.class=\"fi-disabled\" class=\"fi-ac-btn-action fi-btn fi-size-md\" x-on:click=\"close()\"        >\n            <!--[if BLOCK]><![endif]-->                            <!--[if BLOCK]><![endif]-->                                <!--[if ENDBLOCK]><![endif]-->                <!--[if BLOCK]><![endif]-->                                <!--[if ENDBLOCK]><![endif]-->                                        <!--[if ENDBLOCK]><![endif]-->\n            <!--[if BLOCK]><![endif]-->                                                Cancel                            \n                        <!--[if ENDBLOCK]><![endif]-->\n            <!--[if BLOCK]><![endif]-->                        <!--[if ENDBLOCK]><![endif]-->\n                    </button>\n\n        \n        \n                                <!--[if ENDBLOCK]><![endif]-->                            <!--[if ENDBLOCK]><![endif]-->                        </div>\n                    <!--[if ENDBLOCK]><![endif]-->                </div>\n            <!--[if ENDBLOCK]><![endif]-->        </form>\n    </div>\n</div>\n\n<!--[if BLOCK]><![endif]--><!--[if ENDBLOCK]><![endif]-->\n<!--[if BLOCK]><![endif]--><!--[if ENDBLOCK]><![endif]-->"
+                },
+                "dispatches": [
+                    {
+                        "name": "form-validation-error",
+                        "params": {
+                            "livewireId": "pTc358QNQYsLlnAAA4Yk"
+                        }
+                    }
+                ]
+            }
+        },
+        {
+            "step": {
+                "set": {
+                    "mountedActions.0.data.name": "Michi"
+                },
+                "call": [
+                    "callMountedAction",
+                    []
+                ]
+            },
+            "html": "<div wire:id=\"pTc358QNQYsLlnAAA4Yk\" wire:name=\"app.oracle.action-host\">\n        <!--[if BLOCK]><![endif]-->                <!--[if ENDBLOCK]><![endif]-->\n        \n        <button                                                            type=\"button\" wire:loading.attr=\"aria-disabled\" wire:loading.class=\"fi-disabled\" class=\"fi-ac-btn-action fi-btn fi-size-md  fi-color fi-color-primary fi-bg-color-400 hover:fi-bg-color-300 dark:fi-bg-color-600 dark:hover:fi-bg-color-500 fi-text-color-900 hover:fi-text-color-800 dark:fi-text-color-950 dark:hover:fi-text-color-950\" wire:click=\"mountAction('rename')\"        >\n            <!--[if BLOCK]><![endif]-->                            <!--[if BLOCK]><![endif]-->                <svg viewBox=\"0 0 24 24\" xmlns=\"http://www.w3.org/2000/svg\" aria-hidden=\"true\" wire:loading.class.delay.default=\"fi-loading\" wire:target=\"mountAction('rename')\" class=\"fi-icon fi-loading-indicator fi-size-md fi-loading-indicator-default\"></svg>                <!--[if ENDBLOCK]><![endif]-->                <!--[if BLOCK]><![endif]-->                                <!--[if ENDBLOCK]><![endif]-->                                        <!--[if ENDBLOCK]><![endif]-->\n            <!--[if BLOCK]><![endif]-->                                                Rename                            \n                        <!--[if ENDBLOCK]><![endif]-->\n            <!--[if BLOCK]><![endif]-->                        <!--[if ENDBLOCK]><![endif]-->\n                    </button>\n\n        \n        <span data-testid=\"saved\">Michi</span><!--[if BLOCK]><![endif]-->    <div\n        wire:partial=\"action-modals\"\n        x-data=\"filamentActionModals({\n                    livewireId: 'pTc358QNQYsLlnAAA4Yk',\n                })\"\n        style=\"height: 0\"\n    >\n        <!--[if BLOCK]><![endif]--><!--[if ENDBLOCK]><![endif]-->    </div>\n\n    <!--[if BLOCK]><![endif]--><!--[if ENDBLOCK]><![endif]-->\n    <!--[if ENDBLOCK]><![endif]--></div>",
+            "data": null,
+            "errors": [],
+            "state": {
+                "saved": "Michi",
+                "mountedActions": [
+                    [],
+                    {
+                        "s": "arr"
+                    }
+                ],
+                "defaultAction": null,
+                "defaultActionArguments": null,
+                "defaultActionContext": null,
+                "defaultTableAction": null,
+                "defaultTableActionRecord": null,
+                "defaultTableActionArguments": null,
+                "defaultActionComponent": null,
+                "hasDefaultActionMounted": false,
+                "hasDefaultTableActionMounted": false,
+                "componentFileAttachments": [
+                    [],
+                    {
+                        "s": "arr"
+                    }
+                ],
+                "areSchemaStateUpdateHooksDisabledForTesting": false,
+                "discoveredSchemaNames": [
+                    [],
+                    {
+                        "s": "arr"
+                    }
+                ],
+                "loadedLazySchemas": [
+                    [],
+                    {
+                        "s": "arr"
+                    }
+                ]
+            },
+            "effects": {
+                "returns": [
+                    null
+                ],
+                "html": "<div wire:id=\"pTc358QNQYsLlnAAA4Yk\" wire:name=\"app.oracle.action-host\">\n        <!--[if BLOCK]><![endif]-->                <!--[if ENDBLOCK]><![endif]-->\n        \n        <button                                                            type=\"button\" wire:loading.attr=\"aria-disabled\" wire:loading.class=\"fi-disabled\" class=\"fi-ac-btn-action fi-btn fi-size-md  fi-color fi-color-primary fi-bg-color-400 hover:fi-bg-color-300 dark:fi-bg-color-600 dark:hover:fi-bg-color-500 fi-text-color-900 hover:fi-text-color-800 dark:fi-text-color-950 dark:hover:fi-text-color-950\" wire:click=\"mountAction('rename')\"        >\n            <!--[if BLOCK]><![endif]-->                            <!--[if BLOCK]><![endif]-->                <svg viewBox=\"0 0 24 24\" xmlns=\"http://www.w3.org/2000/svg\" aria-hidden=\"true\" wire:loading.class.delay.default=\"fi-loading\" wire:target=\"mountAction('rename')\" class=\"fi-icon fi-loading-indicator fi-size-md fi-loading-indicator-default\"></svg>                <!--[if ENDBLOCK]><![endif]-->                <!--[if BLOCK]><![endif]-->                                <!--[if ENDBLOCK]><![endif]-->                                        <!--[if ENDBLOCK]><![endif]-->\n            <!--[if BLOCK]><![endif]-->                                                Rename                            \n                        <!--[if ENDBLOCK]><![endif]-->\n            <!--[if BLOCK]><![endif]-->                        <!--[if ENDBLOCK]><![endif]-->\n                    </button>\n\n        \n        <span data-testid=\"saved\">Michi</span><!--[if BLOCK]><![endif]-->    <div\n        wire:partial=\"action-modals\"\n        x-data=\"filamentActionModals({\n                    livewireId: 'pTc358QNQYsLlnAAA4Yk',\n                })\"\n        style=\"height: 0\"\n    >\n        <!--[if BLOCK]><![endif]--><!--[if ENDBLOCK]><![endif]-->    </div>\n\n    <!--[if BLOCK]><![endif]--><!--[if ENDBLOCK]><![endif]-->\n    <!--[if ENDBLOCK]><![endif]--></div>",
+                "partials": [],
+                "dispatches": [
+                    {
+                        "name": "sync-action-modals",
+                        "params": {
+                            "id": "pTc358QNQYsLlnAAA4Yk",
+                            "newActionNestingIndex": null,
+                            "shouldOverlayParentActions": false
+                        }
+                    }
+                ]
+            }
+        }
+    ]
+}

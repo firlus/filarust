@@ -20,6 +20,18 @@ pub fn e(value: &str) -> String {
     escaped
 }
 
+/// The capitalised, spaced form of a name, as Filament labels things: `first_name` → "First name".
+/// Only the last dotted segment counts.
+pub fn label_from(name: &str) -> String {
+    let words = name.rsplit('.').next().unwrap_or(name).replace(['-', '_'], " ");
+    let mut characters = words.chars();
+
+    match characters.next() {
+        Some(first) => first.to_uppercase().chain(characters).collect(),
+        None => String::new(),
+    }
+}
+
 /// A JavaScript expression that evaluates to `value`, safe inside an HTML attribute, like
 /// Laravel's `Js::from()`: objects and arrays become `JSON.parse('...')`.
 pub fn js(value: &impl Serialize) -> String {

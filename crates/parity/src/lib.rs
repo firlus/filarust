@@ -19,6 +19,50 @@ pub struct Render {
     pub data: Value,
     /// Validation messages by property path.
     pub errors: BTreeMap<String, Vec<String>>,
+    /// Every property of the Livewire component, with Livewire's wire encoding removed.
+    pub state: Value,
+    /// The effects of the request behind this render, with the component's id as `{id}`.
+    pub effects: Value,
+    id: String,
+}
+
+impl Render {
+    /// The canonical HTML of a partial the request sent in its `partials` effect.
+    ///
+    /// # Panics
+    ///
+    /// Panics when the request sent no such partial.
+    pub fn partial(&self, name: &str) -> String {
+        let html = self.effects["partials"][name].as_str().unwrap_or_else(|| panic!("the oracle sent no partial `{name}`"));
+        normalize(html, "{id}")
+    }
+
+    /// The events the request dispatched to the browser.
+    pub fn dispatches(&self) -> Value {
+        self.effects.get("dispatches").cloned().unwrap_or_else(|| Value::Array(Vec::new()))
+    }
+
+    /// The id the oracle's component had, which `effects` shows as `{id}`.
+    pub fn id(&self) -> &str {
+        &self.id
+    }
+}
+
+/// Removes Livewire's `[contents, {"s": ...}]` tuples from snapshot data, and turns the empty
+/// lists PHP writes for empty maps into nothing a comparison can trip over.
+fn hydrate(value: &Value) -> Value {
+    match value {
+        Value::Array(tuple) if matches!(tuple.as_slice(), [_, Value::Object(meta)] if meta.contains_key("s")) => {
+            hydrate(&tuple[0])
+        }
+        Value::Array(items) => Value::Array(items.iter().map(hydrate).collect()),
+        Value::Object(fields) => Value::Object(fields.iter().map(|(name, value)| (name.clone(), hydrate(value))).collect()),
+        scalar => scalar.clone(),
+    }
+}
+
+fn with_placeholder(value: &Value, id: &str) -> Value {
+    serde_json::from_str(&value.to_string().replace(id, "{id}")).expect("replacing the id keeps the JSON valid")
 }
 
 /// A fixture's golden renders: the first render, then one per step.
@@ -51,6 +95,9 @@ pub fn golden(fixture: &str) -> Golden {
                 data: render["data"].clone(),
                 // PHP writes an empty error bag as `[]`.
                 errors: serde_json::from_value(render["errors"].clone()).unwrap_or_default(),
+                state: hydrate(&render["state"]),
+                effects: with_placeholder(&render["effects"], id),
+                id: id.to_owned(),
             })
             .collect(),
     }
@@ -88,7 +135,10 @@ fn write_node(output: &mut String, node: ego_tree::NodeRef<'_, Node>, id: &str, 
                     !matches!(*name, "wire:snapshot" | "wire:effects") && !(*name == "wire:key" && value.starts_with("lw-"))
                 })
                 .map(|(name, value)| {
-                    let value = if name == "class" {
+                    let value = if name.starts_with("x-") {
+                        // Alpine expressions are JavaScript: line breaks and indentation don't matter.
+                        value.split_whitespace().collect::<Vec<_>>().join(" ")
+                    } else if name == "class" {
                         let mut classes: Vec<&str> = value.split_whitespace().collect();
                         classes.sort_unstable();
                         classes.join(" ")

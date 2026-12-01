@@ -3,6 +3,7 @@
 //! A schema is rebuilt from code on every request and reads its state from the host's
 //! properties, as in Filament PHP.
 
+pub mod actions;
 mod utilities;
 
 use std::sync::Arc;
@@ -35,6 +36,22 @@ impl Livewire {
             .map_err(|error| abort_with(500, format!("The schema's Livewire component can't be serialised: {error}")))?;
 
         Ok(Self { id: context.id().to_owned(), state: Arc::new(state), errors: context.errors().clone() })
+    }
+
+    /// Captures the host from inside one of its methods, to render part of it.
+    ///
+    /// # Errors
+    ///
+    /// Fails when the component can't be serialised.
+    pub fn during_call(effects: &livewire::Effects, component: &impl Serialize) -> Result<Self> {
+        let state = serde_json::to_value(component)
+            .map_err(|error| abort_with(500, format!("The schema's Livewire component can't be serialised: {error}")))?;
+
+        Ok(Self { id: effects.id().to_owned(), state: Arc::new(state), errors: effects.errors().clone() })
+    }
+
+    pub fn id(&self) -> &str {
+        &self.id
     }
 }
 

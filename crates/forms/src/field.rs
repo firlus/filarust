@@ -18,16 +18,7 @@ pub(crate) fn error_id(key: &str) -> String {
     format!("{key}-error")
 }
 
-/// The capitalised, spaced form of a name, as Filament labels things: `first_name` → "First name".
-pub(crate) fn label_from(name: &str) -> String {
-    let words = name.rsplit('.').next().unwrap_or(name).replace(['-', '_'], " ");
-    let mut characters = words.chars();
-
-    match characters.next() {
-        Some(first) => first.to_uppercase().chain(characters).collect(),
-        None => String::new(),
-    }
-}
+pub(crate) use filarust_support::html::label_from;
 
 /// The name validation messages call a field by: its label, starting in lower case.
 pub(crate) fn validation_attribute(label: &str) -> String {
