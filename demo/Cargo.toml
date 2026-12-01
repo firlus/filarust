@@ -1,0 +1,18 @@
+[package]
+name = "filarust-demo"
+description = "A small application to try the port in a browser with Filament's own JavaScript and CSS."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+filarust-fixtures.workspace = true
+filarust-forms.workspace = true
+filarust-panels.workspace = true
+filarust-schemas.workspace = true
+laravel-rust = { workspace = true, features = ["database-sqlite", "minijinja"] }
+livewire.workspace = true
+serde.workspace = true
+serde_json.workspace = true

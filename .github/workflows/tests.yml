@@ -1,0 +1,36 @@
+name: tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: filarust
+      # The Livewire port is a sibling checkout until it is published.
+      - uses: actions/checkout@v4
+        with:
+          repository: firlus/livewire-rust
+          path: livewire-rust
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          components: clippy
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: filarust
+      - name: Ledger is up to date
+        working-directory: filarust
+        run: |
+          git submodule update --init --depth 1 reference/filament
+          python3 parity/extract_ledger.py --check
+      - name: Test
+        working-directory: filarust
+        run: cargo test --workspace
+      - name: Lint
+        working-directory: filarust
+        run: cargo clippy --workspace --all-targets

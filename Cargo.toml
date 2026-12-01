@@ -1,6 +1,6 @@
 [workspace]
 resolver = "3"
-members = ["crates/support", "crates/schemas", "crates/forms", "crates/fixtures", "crates/panels", "crates/parity"]
+members = ["crates/support", "crates/schemas", "crates/forms", "crates/fixtures", "crates/panels", "crates/parity", "demo"]
 exclude = ["parity", "reference"]
 
 [workspace.package]

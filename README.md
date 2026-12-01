@@ -3,22 +3,37 @@
 An independent, test-driven port of [Filament](https://github.com/filamentphp/filament) to [Laravel Rust](https://laravel.com/rust/docs/installation).
 It is not affiliated with or endorsed by the Filament team; "Filament" is their project and name.
 
-Nothing here is usable yet. So far there is the groundwork the port is measured against, and a first slice: a `TextInput` in a `Schema` on a Livewire host, with typed closure injection, whose HTML matches real Filament's.
+Nothing here is ready for use. The first milestone is done: a thin slice that proves the approach end to end. See [docs/m1.md](docs/m1.md) for what was proven and which design decisions stand.
+
+Progress is measured, not asserted: `parity/ledger.csv` has one row per upstream test (50 of 8,715 in scope are ported), and seven fixtures are compared with the output of real Filament.
 
 ## Crates
 
 | Crate | Holds |
 |---|---|
-| `crates/support` | Value-or-closure settings (`Eval`, `IntoEval`, `Scope`) and HTML helpers |
-| `crates/schemas` | `Schema`, the `Component` trait, the `Get` utility |
-| `crates/forms` | `TextInput` |
+| `crates/support` | Value-or-closure settings (`Eval`, `IntoEval`, `Scope`), `Number`, `RawJs`, `Record`, HTML helpers |
+| `crates/schemas` | `Schema`, the `Component` trait, `Get`, and actions with modals |
+| `crates/forms` | `TextInput`, `Select`, validation, form test helpers |
+| `crates/panels` | Panels with a per-panel login |
+| `crates/fixtures` | Models, migrations and factories for tests; a port of upstream's fixtures |
 | `crates/parity` | Test helper that compares rendered HTML with the oracle's golden files |
+| `demo` | A small app to try it in a browser with Filament's own JS and CSS |
 
 The Livewire port is a separate repository, expected as a sibling checkout at `../livewire-rust` ([firlus/livewire-rust](https://github.com/firlus/livewire-rust)).
 
 ```sh
 cargo test --workspace
 ```
+
+To try it in a browser (needs PHP and Composer for the oracle app, which supplies Filament's assets):
+
+```sh
+cd parity/oracle && composer install && cd ../..
+./demo/setup.sh
+cd demo && cargo run -- migrate --force && cargo run -- serve --port 8770
+```
+
+Then open `http://127.0.0.1:8770/` for the form and action, and `/admin` for the panel (any seeded user, password `password`).
 
 ## Upstream pins
 
