@@ -1,5 +1,5 @@
 [package]
-name = "filament-forms"
+name = "filarust-forms"
 description = "Form fields."
 version.workspace = true
 edition.workspace = true
@@ -8,13 +8,13 @@ license.workspace = true
 publish.workspace = true
 
 [dependencies]
-filament-schemas.workspace = true
-filament-support.workspace = true
+filarust-schemas.workspace = true
+filarust-support.workspace = true
 laravel-rust.workspace = true
 serde_json.workspace = true
 
 [dev-dependencies]
-filament-parity.workspace = true
+filarust-parity.workspace = true
 laravel-rust = { workspace = true, features = ["minijinja"] }
 livewire.workspace = true
 serde.workspace = true

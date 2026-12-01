@@ -1,5 +1,5 @@
 [package]
-name = "filament-parity"
+name = "filarust-parity"
 description = "Test helper: compares rendered HTML with the golden output of the PHP oracle."
 version.workspace = true
 edition.workspace = true

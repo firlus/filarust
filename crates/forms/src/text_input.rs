@@ -1,7 +1,7 @@
-use filament_schemas::{Component, ComponentContext};
-use filament_support::evaluation::BoxFuture;
-use filament_support::html::{Attributes, e};
-use filament_support::{Eval, IntoEval, Scope};
+use filarust_schemas::{Component, ComponentContext};
+use filarust_support::evaluation::BoxFuture;
+use filarust_support::html::{Attributes, e};
+use filarust_support::{Eval, IntoEval, Scope};
 use laravel::Result;
 
 /// A single-line text field.

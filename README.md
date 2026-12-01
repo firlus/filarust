@@ -1,7 +1,7 @@
-# Filament for Laravel Rust (unofficial port, working title)
+# filarust
 
 An independent, test-driven port of [Filament](https://github.com/filamentphp/filament) to [Laravel Rust](https://laravel.com/rust/docs/installation).
-It is not affiliated with or endorsed by the Filament team; "Filament" is their project and name. The final project and crate names are still to be chosen.
+It is not affiliated with or endorsed by the Filament team; "Filament" is their project and name.
 
 Nothing here is usable yet. So far there is the groundwork the port is measured against, and a first slice: a `TextInput` in a `Schema` on a Livewire host, with typed closure injection, whose HTML matches real Filament's.
 
@@ -14,7 +14,7 @@ Nothing here is usable yet. So far there is the groundwork the port is measured 
 | `crates/forms` | `TextInput` |
 | `crates/parity` | Test helper that compares rendered HTML with the oracle's golden files |
 
-The Livewire port is a separate repository, expected as a sibling checkout at `../livewire-rust`.
+The Livewire port is a separate repository, expected as a sibling checkout at `../livewire-rust` ([firlus/livewire-rust](https://github.com/firlus/livewire-rust)).
 
 ```sh
 cargo test --workspace

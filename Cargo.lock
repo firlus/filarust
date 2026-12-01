@@ -819,20 +819,20 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "da7c62ceae207dd37ea5b845da6a0696c799f85e97da1ab5b7910be3c1c80223"
 
 [[package]]
-name = "filament-forms"
+name = "filarust-forms"
 version = "0.0.0"
 dependencies = [
- "filament-parity",
- "filament-schemas",
- "filament-support",
+ "filarust-parity",
+ "filarust-schemas",
+ "filarust-support",
  "laravel-rust",
- "livewire",
+ "livewire-rust",
  "serde",
  "serde_json",
 ]
 
 [[package]]
-name = "filament-parity"
+name = "filarust-parity"
 version = "0.0.0"
 dependencies = [
  "ego-tree",
@@ -841,18 +841,18 @@ dependencies = [
 ]
 
 [[package]]
-name = "filament-schemas"
+name = "filarust-schemas"
 version = "0.0.0"
 dependencies = [
- "filament-support",
+ "filarust-support",
  "laravel-rust",
- "livewire",
+ "livewire-rust",
  "serde",
  "serde_json",
 ]
 
 [[package]]
-name = "filament-support"
+name = "filarust-support"
 version = "0.0.0"
 dependencies = [
  "laravel-rust",
@@ -2193,7 +2193,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "02b614978e47ce529faee66579f2b2fe19c94aa96d910a6a9a8043b2b02d8175"
 
 [[package]]
-name = "livewire"
+name = "livewire-rust"
 version = "0.0.0"
 dependencies = [
  "hex",

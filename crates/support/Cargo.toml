@@ -1,5 +1,5 @@
 [package]
-name = "filament-support"
+name = "filarust-support"
 description = "Shared building blocks of the Filament port: closure evaluation and HTML helpers."
 version.workspace = true
 edition.workspace = true

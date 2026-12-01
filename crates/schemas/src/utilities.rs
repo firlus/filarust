@@ -2,7 +2,7 @@
 
 use std::sync::Arc;
 
-use filament_support::{FromScope, Scope};
+use filarust_support::{FromScope, Scope};
 use laravel::Result;
 use serde_json::Value;
 

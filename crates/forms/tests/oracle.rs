@@ -1,9 +1,9 @@
 //! Renders the same fixtures as the PHP oracle (`parity/oracle/app/Oracle`) and compares the
 //! HTML and state with its golden output.
 
-use filament_forms::TextInput;
-use filament_parity::{assert_same_html, golden, normalize};
-use filament_schemas::{Get, Schema, components};
+use filarust_forms::TextInput;
+use filarust_parity::{assert_same_html, golden, normalize};
+use filarust_schemas::{Get, Schema, components};
 use laravel::foundation::ApplicationBuilder;
 use laravel::testing::prelude::*;
 use laravel::view::Html;
@@ -33,7 +33,7 @@ impl Component for TextInputHost {
     }
 
     async fn render(&self, context: &Context<'_>) -> laravel::Result<Html> {
-        let form = self.form().to_html(&filament_schemas::Livewire::new(context, self)?).await?;
+        let form = self.form().to_html(&filarust_schemas::Livewire::new(context, self)?).await?;
 
         Ok(Html::raw(format!("<div>{form}</div>")))
     }
@@ -67,7 +67,7 @@ impl Component for ClosureHost {
     }
 
     async fn render(&self, context: &Context<'_>) -> laravel::Result<Html> {
-        let form = self.form().to_html(&filament_schemas::Livewire::new(context, self)?).await?;
+        let form = self.form().to_html(&filarust_schemas::Livewire::new(context, self)?).await?;
 
         Ok(Html::raw(format!("<div>{form}</div>")))
     }
@@ -84,7 +84,7 @@ fn create() -> Application {
 }
 
 #[track_caller]
-fn assert_matches_oracle<C: Component>(component: &Testable<C>, expected: &filament_parity::Render) {
+fn assert_matches_oracle<C: Component>(component: &Testable<C>, expected: &filarust_parity::Render) {
     assert_same_html(&normalize(component.html(), component.id()), &expected.html);
     assert_eq!(component.get("data"), Some(expected.data.clone()), "schema state");
 }

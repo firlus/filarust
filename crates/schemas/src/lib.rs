@@ -7,9 +7,9 @@ mod utilities;
 
 use std::sync::Arc;
 
-use filament_support::Scope;
-use filament_support::evaluation::BoxFuture;
-use filament_support::html::{Attributes, js};
+use filarust_support::Scope;
+use filarust_support::evaluation::BoxFuture;
+use filarust_support::html::{Attributes, js};
 use laravel::view::Html;
 use laravel::{Result, abort_with};
 use serde::Serialize;
