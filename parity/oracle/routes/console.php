@@ -9,19 +9,38 @@ Artisan::command('inspire', function () {
 
 /*
  * Oracle: golden output from real Filament + Livewire for the Rust port to match.
- * Prints JSON with the first render, and the request payload and response of one update.
+ * Writes ../golden/<Fixture>.json with the first render and the render after each step.
  */
-Artisan::command('oracle:dump {fixture}', function (string $fixture): void {
-    $class = 'App\\Oracle\\' . $fixture;
-    $mounted = Livewire\Livewire::test($class);
-    $initial = ['html' => $mounted->html(), 'snapshot' => $mounted->snapshot];
-    $updated = $mounted->set('data.title', 'Hello')->call('save');
+Artisan::command('oracle:dump {fixture?}', function (?string $fixture = null): void {
+    $fixtures = $fixture ? [$fixture] : array_map(
+        fn (string $path): string => basename($path, '.php'),
+        glob(app_path('Oracle/*.php')),
+    );
 
-    $this->line(json_encode([
-        'fixture' => $fixture,
-        'filament' => Composer\InstalledVersions::getPrettyVersion('filament/filament'),
-        'livewire' => Composer\InstalledVersions::getPrettyVersion('livewire/livewire'),
-        'initial' => $initial,
-        'afterSetAndSave' => ['html' => $updated->html(), 'snapshot' => $updated->snapshot, 'effects' => $updated->effects],
-    ], JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE));
-})->purpose('Dump golden HTML and Livewire snapshots for an oracle fixture');
+    foreach ($fixtures as $fixture) {
+        $class = 'App\\Oracle\\' . $fixture;
+        $component = Livewire\Livewire::test($class);
+        $renders = [['step' => null, 'html' => $component->html(), 'data' => $component->instance()->data]];
+
+        foreach ($class::steps() as $step) {
+            foreach ($step['set'] as $path => $value) {
+                $component->set($path, $value);
+            }
+            $renders[] = ['step' => $step, 'html' => $component->html(), 'data' => $component->instance()->data];
+        }
+
+        $golden = [
+            'fixture' => $fixture,
+            'name' => $component->instance()->getName(),
+            'id' => $component->id(),
+            'filament' => Composer\InstalledVersions::getPrettyVersion('filament/filament'),
+            'livewire' => Composer\InstalledVersions::getPrettyVersion('livewire/livewire'),
+            'renders' => $renders,
+        ];
+
+        $path = base_path("../golden/{$fixture}.json");
+        File::ensureDirectoryExists(dirname($path));
+        File::put($path, json_encode($golden, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) . "\n");
+        $this->line("wrote parity/golden/{$fixture}.json");
+    }
+})->purpose('Dump golden HTML for oracle fixtures');

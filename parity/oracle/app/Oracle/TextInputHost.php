@@ -30,9 +30,10 @@ class TextInputHost extends Component implements HasSchemas
             ->statePath('data');
     }
 
-    public function save(): void
+    /** @return array<int, array{set: array<string, mixed>}> */
+    public static function steps(): array
     {
-        $this->form->getState();
+        return [['set' => ['data.title' => 'Hello']]];
     }
 
     public function render(): string

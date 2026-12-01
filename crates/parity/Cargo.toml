@@ -1,0 +1,13 @@
+[package]
+name = "filament-parity"
+description = "Test helper: compares rendered HTML with the golden output of the PHP oracle."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+scraper = "0.23"
+serde_json.workspace = true
+ego-tree = "0.10"

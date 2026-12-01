@@ -1,0 +1,163 @@
+//! Schemas: trees of components rendered on a Livewire host.
+//!
+//! A schema is rebuilt from code on every request and reads its state from the host's
+//! properties, as in Filament PHP.
+
+mod utilities;
+
+use std::sync::Arc;
+
+use filament_support::Scope;
+use filament_support::evaluation::BoxFuture;
+use filament_support::html::{Attributes, js};
+use laravel::view::Html;
+use laravel::{Result, abort_with};
+use serde::Serialize;
+use serde_json::{Map, Value, json};
+
+pub use crate::utilities::Get;
+
+/// The Livewire component a schema is rendered on: its id and its current properties.
+pub struct Livewire {
+    id: String,
+    state: Arc<Value>,
+}
+
+impl Livewire {
+    /// Captures the host from inside its `render`.
+    ///
+    /// # Errors
+    ///
+    /// Fails when the component can't be serialised.
+    pub fn new(context: &livewire::Context<'_>, component: &impl Serialize) -> Result<Self> {
+        let state = serde_json::to_value(component)
+            .map_err(|error| abort_with(500, format!("The schema's Livewire component can't be serialised: {error}")))?;
+
+        Ok(Self { id: context.id().to_owned(), state: Arc::new(state) })
+    }
+}
+
+/// What a component is given to render itself.
+pub struct ComponentContext<'a> {
+    /// The utilities closures can ask for.
+    pub scope: &'a Scope,
+    /// The component's key from the root of the page, such as `form.title`.
+    pub key: &'a str,
+    /// Where the component's state lives on the host, such as `data.title`.
+    pub state_path: &'a str,
+    pub livewire_id: &'a str,
+}
+
+/// Something that can be placed in a schema.
+pub trait Component: Send + Sync {
+    /// The component's name, which keys it and its state within its container.
+    fn name(&self) -> &str;
+
+    fn is_visible<'a>(&'a self, scope: &'a Scope) -> BoxFuture<'a, Result<bool>>;
+
+    /// The component's own HTML, without the grid cell the schema wraps it in.
+    fn to_html<'a>(&'a self, context: &'a ComponentContext<'a>) -> BoxFuture<'a, Result<String>>;
+
+    /// The state the component starts with when its schema is filled.
+    fn default_state(&self) -> Value {
+        Value::Null
+    }
+}
+
+/// Boxes components of different types into the list [`Schema::components`] takes.
+#[macro_export]
+macro_rules! components {
+    ($($component:expr),* $(,)?) => {
+        ::std::vec![$(::std::boxed::Box::new($component) as ::std::boxed::Box<dyn $crate::Component>),*]
+    };
+}
+
+/// A tree of components and where its state lives on the host.
+pub struct Schema {
+    key: String,
+    state_path: Option<String>,
+    components: Vec<Box<dyn Component>>,
+}
+
+impl Schema {
+    /// A schema with the key `form`.
+    pub fn make() -> Self {
+        Self { key: "form".to_owned(), state_path: None, components: Vec::new() }
+    }
+
+    /// The name the browser addresses the schema by.
+    #[must_use]
+    pub fn key(mut self, key: impl Into<String>) -> Self {
+        self.key = key.into();
+        self
+    }
+
+    #[must_use]
+    pub fn components(mut self, components: Vec<Box<dyn Component>>) -> Self {
+        self.components = components;
+        self
+    }
+
+    /// The host property that holds the schema's state, such as `data`.
+    #[must_use]
+    pub fn state_path(mut self, path: impl Into<String>) -> Self {
+        self.state_path = Some(path.into());
+        self
+    }
+
+    /// The state of a freshly filled schema: every component at its default.
+    pub fn default_state(&self) -> Map<String, Value> {
+        self.components.iter().map(|component| (component.name().to_owned(), component.default_state())).collect()
+    }
+
+    /// Renders the schema for its host.
+    ///
+    /// # Errors
+    ///
+    /// Fails when a component's closure fails.
+    pub async fn to_html(&self, livewire: &Livewire) -> Result<Html> {
+        let container_path = self.state_path.clone().unwrap_or_default();
+        let scope = Scope::new().with(Get::new(Arc::clone(&livewire.state), container_path.clone()));
+
+        let attributes = Attributes::new()
+            .set("x-data", format!("filamentSchema({{ livewireId: '{}', schemaKey: '{}' }})", livewire.id, self.key))
+            .set("x-on:form-validation-error.window", "handleFormValidationError")
+            .set("x-on:reset-schema-component-state.window", "handleClientSideStateReset")
+            .set("class", "fi-grid fi-sc fi-sc-has-gap")
+            .set("style", "--cols-default: repeat(1, minmax(0, 1fr));");
+
+        let mut html = format!("<div{attributes}>");
+        for component in &self.components {
+            let key = format!("{}.{}", self.key, component.name());
+            let state_path = join(&container_path, component.name());
+            let visible = component.is_visible(&scope).await?;
+
+            let mut cell = Attributes::new().set("wire:partial", format!("schema-component::{key}"));
+            if visible {
+                let alpine = json!({ "key": key, "exposedMethods": [], "path": state_path, "containerPath": container_path });
+                cell = cell.set("x-data", format!("filamentSchemaComponent({})", js(&alpine)));
+            }
+            cell = cell
+                .set("wire:key", format!("{}.{key}", livewire.id))
+                .class([("fi-grid-col", true), ("fi-hidden", !visible)])
+                .set("style", "--col-span-default: span 1 / span 1;");
+
+            html.push_str(&format!("<div{cell}>"));
+            if visible {
+                let context =
+                    ComponentContext { scope: &scope, key: &key, state_path: &state_path, livewire_id: &livewire.id };
+                html.push_str("<div class=\"fi-sc-component\">");
+                html.push_str(&component.to_html(&context).await?);
+                html.push_str("</div>");
+            }
+            html.push_str("</div>");
+        }
+        html.push_str("</div>");
+
+        Ok(Html::raw(html))
+    }
+}
+
+fn join(container: &str, name: &str) -> String {
+    if container.is_empty() { name.to_owned() } else { format!("{container}.{name}") }
+}

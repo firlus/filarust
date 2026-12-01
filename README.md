@@ -3,7 +3,22 @@
 An independent, test-driven port of [Filament](https://github.com/filamentphp/filament) to [Laravel Rust](https://laravel.com/rust/docs/installation).
 It is not affiliated with or endorsed by the Filament team; "Filament" is their project and name. The final project and crate names are still to be chosen.
 
-Nothing here is usable yet. The repository currently holds the groundwork that the port is measured against.
+Nothing here is usable yet. So far there is the groundwork the port is measured against, and a first slice: a `TextInput` in a `Schema` on a Livewire host, with typed closure injection, whose HTML matches real Filament's.
+
+## Crates
+
+| Crate | Holds |
+|---|---|
+| `crates/support` | Value-or-closure settings (`Eval`, `IntoEval`, `Scope`) and HTML helpers |
+| `crates/schemas` | `Schema`, the `Component` trait, the `Get` utility |
+| `crates/forms` | `TextInput` |
+| `crates/parity` | Test helper that compares rendered HTML with the oracle's golden files |
+
+The Livewire port is a separate repository, expected as a sibling checkout at `../livewire-rust`.
+
+```sh
+cargo test --workspace
+```
 
 ## Upstream pins
 
@@ -30,7 +45,7 @@ python3 parity/extract_ledger.py --check    # fail if the ledger is stale
 
 ```sh
 cd parity/oracle && composer install
-php artisan oracle:dump TextInputHost
+php artisan oracle:dump        # writes parity/golden/<Fixture>.json
 ```
 
-Fixtures live in `parity/oracle/app/Oracle`.
+Fixtures live in `parity/oracle/app/Oracle`. Each has a Rust twin in a crate's `tests/oracle.rs` that must render the same HTML and hold the same state.
