@@ -12,6 +12,34 @@ use crate::validation;
 
 const DEFAULT_TEL_REGEX: &str = r"/^[+]*[(]{0,1}[0-9]{1,4}[)]{0,1}[-\s\.\/0-9]*$/";
 
+/// The `step` of a numeric input.
+#[derive(Debug, Clone, Copy, PartialEq)]
+pub enum Step {
+    /// Any value is allowed. HTML: `step="any"`.
+    Any,
+    Number(Number),
+}
+
+impl std::fmt::Display for Step {
+    fn fmt(&self, formatter: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        match self {
+            Self::Any => formatter.write_str("any"),
+            Self::Number(number) => number.fmt(formatter),
+        }
+    }
+}
+
+/// An input attribute that `numeric()` and `integer()` give a default, and that can also be set
+/// or cleared by hand. As in PHP, whichever was called last wins.
+enum Derived<T> {
+    Unset,
+    /// Set by `numeric()`: follows whether the field is numeric.
+    Numeric,
+    /// Set by `integer()`: follows whether the field is an integer, then whether it is numeric.
+    Integer,
+    Explicit(Eval<T>),
+}
+
 /// A single-line text field.
 ///
 /// Where PHP takes an optional condition (`->email()` / `->email(false)`), there are two
@@ -33,6 +61,12 @@ pub struct TextInput {
     tel_regex: Option<Eval<String>>,
     min_value: Option<Eval<Number>>,
     max_value: Option<Eval<Number>>,
+    integer: Eval<bool>,
+    input_mode: Derived<String>,
+    step: Derived<Number>,
+    placeholder: Option<Eval<String>>,
+    min_length: Option<Eval<u32>>,
+    copyable: Eval<bool>,
 }
 
 impl TextInput {
@@ -54,6 +88,12 @@ impl TextInput {
             tel_regex: None,
             min_value: None,
             max_value: None,
+            integer: Eval::Value(false),
+            input_mode: Derived::Unset,
+            step: Derived::Unset,
+            placeholder: None,
+            min_length: None,
+            copyable: Eval::Value(false),
         }
     }
 
@@ -117,9 +157,79 @@ impl TextInput {
         self.numeric_when(true)
     }
 
+    /// Makes the field numeric when `condition` holds. Like `numeric()` in PHP, this also resets
+    /// the input mode and step to follow the condition.
     #[must_use]
     pub fn numeric_when<M>(mut self, condition: impl IntoEval<bool, M>) -> Self {
         self.numeric = condition.into_eval();
+        self.input_mode = Derived::Numeric;
+        self.step = Derived::Numeric;
+        self
+    }
+
+    /// Makes the field accept whole numbers only.
+    #[must_use]
+    pub fn integer(self) -> Self {
+        self.integer_when(true)
+    }
+
+    #[must_use]
+    pub fn integer_when<M>(mut self, condition: impl IntoEval<bool, M>) -> Self {
+        self.integer = condition.into_eval();
+        self.input_mode = Derived::Integer;
+        self.step = Derived::Integer;
+        self
+    }
+
+    /// The input's `inputmode` attribute, which picks the on-screen keyboard.
+    #[must_use]
+    pub fn input_mode<M>(mut self, mode: impl IntoEval<String, M>) -> Self {
+        self.input_mode = Derived::Explicit(mode.into_eval());
+        self
+    }
+
+    /// Removes the input mode, including one `numeric()` or `integer()` set. PHP: `->inputMode(null)`.
+    #[must_use]
+    pub fn reset_input_mode(mut self) -> Self {
+        self.input_mode = Derived::Unset;
+        self
+    }
+
+    #[must_use]
+    pub fn step<M>(mut self, interval: impl IntoEval<Number, M>) -> Self {
+        self.step = Derived::Explicit(interval.into_eval());
+        self
+    }
+
+    /// Removes the step, including one `numeric()` or `integer()` set. PHP: `->step(null)`.
+    #[must_use]
+    pub fn reset_step(mut self) -> Self {
+        self.step = Derived::Unset;
+        self
+    }
+
+    #[must_use]
+    pub fn placeholder<M>(mut self, placeholder: impl IntoEval<String, M>) -> Self {
+        self.placeholder = Some(placeholder.into_eval());
+        self
+    }
+
+    #[must_use]
+    pub fn min_length<M>(mut self, length: impl IntoEval<u32, M>) -> Self {
+        self.min_length = Some(length.into_eval());
+        self
+    }
+
+    /// Lets the user copy the field's value with a click. Only the setting exists so far; the
+    /// copy button is not rendered yet.
+    #[must_use]
+    pub fn copyable(self) -> Self {
+        self.copyable_when(true)
+    }
+
+    #[must_use]
+    pub fn copyable_when<M>(mut self, condition: impl IntoEval<bool, M>) -> Self {
+        self.copyable = condition.into_eval();
         self
     }
 
@@ -218,8 +328,52 @@ impl TextInput {
         self.email.evaluate(&self.scope).await
     }
 
+    /// Whether the field holds a number; an integer field does too.
     pub async fn is_numeric(&self) -> Result<bool> {
-        self.numeric.evaluate(&self.scope).await
+        Ok(self.is_integer().await? || self.numeric.evaluate(&self.scope).await?)
+    }
+
+    pub async fn is_integer(&self) -> Result<bool> {
+        self.integer.evaluate(&self.scope).await
+    }
+
+    pub async fn is_copyable(&self) -> Result<bool> {
+        self.copyable.evaluate(&self.scope).await
+    }
+
+    pub async fn get_input_mode(&self) -> Result<Option<String>> {
+        Ok(match &self.input_mode {
+            Derived::Unset => None,
+            Derived::Explicit(mode) => Some(mode.evaluate(&self.scope).await?),
+            Derived::Numeric => self.is_numeric().await?.then(|| "decimal".to_owned()),
+            Derived::Integer if self.is_integer().await? => Some("numeric".to_owned()),
+            Derived::Integer => self.is_numeric().await?.then(|| "decimal".to_owned()),
+        })
+    }
+
+    pub async fn get_step(&self) -> Result<Option<Step>> {
+        Ok(match &self.step {
+            Derived::Unset => None,
+            Derived::Explicit(step) => Some(Step::Number(step.evaluate(&self.scope).await?)),
+            Derived::Numeric => self.is_numeric().await?.then_some(Step::Any),
+            Derived::Integer if self.is_integer().await? => Some(Step::Number(Number::Integer(1))),
+            Derived::Integer => self.is_numeric().await?.then_some(Step::Any),
+        })
+    }
+
+    pub async fn get_placeholder(&self) -> Result<Option<String>> {
+        optional(&self.placeholder, &self.scope).await
+    }
+
+    pub async fn get_min_length(&self) -> Result<Option<u32>> {
+        optional(&self.min_length, &self.scope).await
+    }
+
+    /// The rules the given state breaks, as the field would report them when its form is
+    /// validated. PHP tests get the same answer from `Validator::make()` with the field's
+    /// `getValidationRules()`.
+    pub async fn validate_state(&self, state: &Value) -> Result<Vec<Failure>> {
+        self.failures(state).await
     }
 
     pub async fn is_password(&self) -> Result<bool> {
@@ -261,10 +415,15 @@ impl TextInput {
             return Ok(check.into_failures());
         }
 
-        if numeric {
+        if self.is_integer().await? {
+            check.integer();
+        } else if numeric {
             check.numeric();
         } else {
             check.string();
+        }
+        if let Some(length) = self.get_min_length().await? {
+            check.min_length(length);
         }
         if self.is_email().await? {
             check.email().await?;
@@ -292,6 +451,12 @@ impl TextInput {
             .set_if(invalid, "aria-describedby", field::error_id(context.key))
             .set_if(invalid, "aria-invalid", "true")
             .set("id", context.key)
+            .set_some("inputmode", self.get_input_mode().await?)
+            .set_some("max", self.get_max_value().await?.map(|value| value.to_string()))
+            .set_some("min", self.get_min_value().await?.map(|value| value.to_string()))
+            .set_some("minlength", self.get_min_length().await?.map(|length| length.to_string()))
+            .set_some("placeholder", self.get_placeholder().await?.filter(|placeholder| !placeholder.is_empty()))
+            .set_some("step", self.get_step().await?.map(|step| step.to_string()))
             .set_some("maxlength", self.get_max_length().await?.map(|length| length.to_string()))
             .set_if(required, "required", "required")
             .set("type", self.get_type().await?)

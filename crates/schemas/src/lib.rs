@@ -19,6 +19,7 @@ use serde_json::{Map, Value, json};
 pub use crate::utilities::Get;
 
 /// The Livewire component a schema is rendered on: its id and its current properties.
+#[derive(Clone)]
 pub struct Livewire {
     id: String,
     state: Arc<Value>,
@@ -52,6 +53,24 @@ impl Livewire {
 
     pub fn id(&self) -> &str {
         &self.id
+    }
+
+    /// A property of the component by dotted path, or `Null` when nothing is there. Closures
+    /// take `Livewire` to read the host, as PHP closures use `$livewire` or `$this`.
+    pub fn get(&self, path: &str) -> Value {
+        path.split('.')
+            .try_fold(&*self.state, |value, segment| match value {
+                Value::Array(items) => items.get(segment.parse::<usize>().ok()?),
+                other => other.get(segment),
+            })
+            .cloned()
+            .unwrap_or(Value::Null)
+    }
+}
+
+impl filarust_support::FromScope for Livewire {
+    fn from_scope(scope: &Scope) -> Result<Self> {
+        scope.expect::<Self>().cloned()
     }
 }
 
@@ -172,8 +191,8 @@ impl Schema {
         self
     }
 
-    fn scope(&self, get: Get) -> Arc<Scope> {
-        let scope = Scope::new().with(get);
+    fn scope(&self, get: Get, livewire: Livewire) -> Arc<Scope> {
+        let scope = Scope::new().with(get).with(livewire);
 
         Arc::new(match self.model {
             Some(model) => scope.with(model),
@@ -202,7 +221,8 @@ impl Schema {
         let host = Arc::new(host);
         let container_path = self.state_path.clone().unwrap_or_default();
         let get = Get::new(Arc::clone(&host), container_path.clone());
-        let scope = self.scope(get.clone());
+        let livewire = Livewire { id: effects.id().to_owned(), state: Arc::clone(&host), errors: effects.errors().clone() };
+        let scope = self.scope(get.clone(), livewire);
 
         let mut state = Map::new();
         let mut errors = livewire::Errors::new();
@@ -237,7 +257,7 @@ impl Schema {
     /// Fails when a component's closure fails.
     pub async fn to_html(mut self, livewire: &Livewire) -> Result<Html> {
         let container_path = self.state_path.clone().unwrap_or_default();
-        let scope = self.scope(Get::new(Arc::clone(&livewire.state), container_path.clone()));
+        let scope = self.scope(Get::new(Arc::clone(&livewire.state), container_path.clone()), livewire.clone());
 
         let attributes = Attributes::new()
             .set("x-data", format!("filamentSchema({{ livewireId: '{}', schemaKey: '{}' }})", livewire.id, self.key))

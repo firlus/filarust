@@ -107,6 +107,33 @@ A PHP class extending the fixture `Livewire` host becomes a struct with a `data`
 
 When several upstream hosts differ only in their fields, one generic struct may stand in for them, as `Host<const FIELD: u8>` does in `text_input.rs`.
 
+## Datasets
+
+A test with `->with([...])` is one ledger row and one Rust test. The cases become an array the test loops over, each with its upstream case name as the assertion message so a failure says which case broke. Two datasets on one test become nested loops.
+
+## More mappings
+
+| PHP | Rust |
+|---|---|
+| `->inputMode(null)`, `->step(null)` | `.reset_input_mode()`, `.reset_step()` |
+| `->step('any')` as an expected value | `Step::Any` |
+| a closure that captures a variable by reference (`use (&$flag)`) | an `Arc<AtomicBool>` (or other atomic) cloned into the closure |
+| a closure that reads the host (`$this->prop`, `$livewire`) | `\|livewire: Livewire\| livewire.get("prop")` |
+| a closure that queries the database | an async closure returning `laravel::Result<T>`: `async \|\| -> laravel::Result<bool> { ... }` |
+| `Validator::make(['value' => $state], ['value' => $input->getValidationRules()])->passes()` | `input.validate_state(&state).await?.is_empty()` |
+| `$validator->failed()['value']` has key `String` | a failure whose `rule` is `"string"` |
+| `->assertSuccessful()` | `.assert_successful()` |
+| `->assertSeeHtml(...)` / `->assertSee(...)` | `.assert_see_html(...)` / `.assert_see(...)` (the latter escapes its text first) |
+
+## Skipped and adapted rows
+
+Set `status` and `reason` by hand in `parity/ledger.csv`; the tool keeps them.
+
+- `skipped`: the test asserts something that only exists in PHP, such as a class extending another. Example: `RawJsTest` "extends `Js`".
+- `adapted`: the behaviour is ported but the test had to assert it differently. Say how in the reason.
+
+Don't skip a test because the feature is missing. That is `pending`.
+
 ## Not covered yet
 
-Datasets (`->with([...])`), database fixtures, actions, schema-level calls on a detached host (`Schema::make(Livewire::make())`), rendering assertions and browser tests have no convention yet. Leave those rows `pending`.
+Actions in translated tests, schema-level calls on a detached host (`Schema::make(Livewire::make())`), state casts and lifecycle hooks, and browser tests have no convention yet. Leave those rows `pending`.

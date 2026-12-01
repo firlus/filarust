@@ -204,9 +204,46 @@ impl Component for ActionHost {
     }
 }
 
+/// PHP: `App\Oracle\TextInputVariantsHost`.
+#[derive(Default, Serialize, Deserialize)]
+struct TextInputVariantsHost {
+    data: Map<String, Value>,
+}
+
+impl TextInputVariantsHost {
+    fn form(&self) -> Schema {
+        Schema::make()
+            .components(components![
+                TextInput::make("amount").numeric().min_value(1).max_value(99.5),
+                TextInput::make("quantity").integer(),
+                TextInput::make("secret").password(),
+                TextInput::make("phone").tel(),
+                TextInput::make("website").url(),
+                TextInput::make("query").input_type("search").placeholder("Search..."),
+                TextInput::make("code").min_length(2).max_length(8),
+            ])
+            .state_path("data")
+    }
+}
+
+impl Component for TextInputVariantsHost {
+    const NAME: &'static str = "app.oracle.text-input-variants-host";
+
+    async fn mount(&mut self) -> laravel::Result<()> {
+        self.data = self.form().default_state();
+        Ok(())
+    }
+
+    async fn render(&self, context: &Context<'_>) -> laravel::Result<Html> {
+        let form = self.form().to_html(&filarust_schemas::Livewire::new(context, self)?).await?;
+
+        Ok(Html::raw(format!("<div>{form}</div>")))
+    }
+}
+
 fn configure() -> ApplicationBuilder {
     let app = Application::configure().for_testing(env!("CARGO_MANIFEST_DIR")).with_providers(|providers| {
-        providers.add(LivewireServiceProvider::new().component::<TextInputHost>().component::<ClosureHost>().component::<ValidationHost>().component::<SelectHost>().component::<ActionHost>());
+        providers.add(LivewireServiceProvider::new().component::<TextInputHost>().component::<ClosureHost>().component::<ValidationHost>().component::<SelectHost>().component::<ActionHost>().component::<TextInputVariantsHost>());
     });
 
     filarust_fixtures::with_database(app)
@@ -297,7 +334,7 @@ async fn a_relationship_select_and_a_database_closure_render_like_filament(_app:
 async fn the_database_closure_hides_the_field_when_there_are_too_few_users(_app: Application) -> laravel::Result<()> {
     User::factory().create().await?;
 
-    livewire::testing::test(SelectHost::default()).await?.assert_dont_see("for=\"form.title\"").assert_see("for=\"form.author_id\"");
+    livewire::testing::test(SelectHost::default()).await?.assert_dont_see_html("for=\"form.title\"").assert_see_html("for=\"form.author_id\"");
 
     Ok(())
 }
@@ -346,6 +383,17 @@ async fn an_action_with_a_modal_form_behaves_like_filament(_app: Application) ->
     assert_eq!(component.errors(), &called.errors);
     assert_eq!(component.get("saved"), Some(called.state["saved"].clone()));
     assert_eq!(component.get("mountedActions"), Some(json!([])));
+
+    Ok(())
+}
+
+#[laravel::test(app = create)]
+async fn every_input_setting_renders_like_filament(_app: Application) -> laravel::Result<()> {
+    let golden = golden("TextInputVariantsHost");
+    assert_eq!(golden.name, TextInputVariantsHost::NAME);
+
+    let component = livewire::testing::test(TextInputVariantsHost::default()).await?;
+    assert_matches_oracle(&component, &golden.renders[0]);
 
     Ok(())
 }

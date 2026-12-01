@@ -3374,14 +3374,14 @@ Forms,tests/src/Forms/Components/TextInput/Actions/HidePasswordActionTest.php,,h
 Forms,tests/src/Forms/Components/TextInput/Actions/ShowPasswordActionTest.php,,has a label,unit,,pending,,
 Forms,tests/src/Forms/Components/TextInput/Actions/ShowPasswordActionTest.php,,has an icon,unit,,pending,,
 Forms,tests/src/Forms/Components/TextInput/Actions/ShowPasswordActionTest.php,,has default name `showPassword`,unit,,pending,,
-Forms,tests/src/Forms/Components/TextInputTest.php,`copyable()`,can set `copyable()`,unit,,pending,,
+Forms,tests/src/Forms/Components/TextInputTest.php,`copyable()`,can set `copyable()`,unit,,ported,,crates/forms/tests/components/text_input.rs::can_set_copyable
 Forms,tests/src/Forms/Components/TextInputTest.php,`currentPassword()`,returns fluent `$this` from `currentPassword()`,unit,,pending,,
 Forms,tests/src/Forms/Components/TextInputTest.php,`currentPassword()`,returns fluent `$this` from `currentPassword()` with guard,unit,,pending,,
 Forms,tests/src/Forms/Components/TextInputTest.php,`email()`,can set `email()`,unit,,ported,,crates/forms/tests/components/text_input.rs::can_set_email
 Forms,tests/src/Forms/Components/TextInputTest.php,`email()`,can undo `email()` with `false`,unit,,ported,,crates/forms/tests/components/text_input.rs::can_undo_email_with_false
-Forms,tests/src/Forms/Components/TextInputTest.php,`integer()`,can set `integer()`,unit,,pending,,
-Forms,tests/src/Forms/Components/TextInputTest.php,`integer()`,derives `integer()` input attributes from its boolean condition,unit,yes,pending,,
-Forms,tests/src/Forms/Components/TextInputTest.php,`integer()`,reevaluates dynamic `integer()` input attribute defaults,unit,,pending,,
+Forms,tests/src/Forms/Components/TextInputTest.php,`integer()`,can set `integer()`,unit,,ported,,crates/forms/tests/components/text_input.rs::can_set_integer
+Forms,tests/src/Forms/Components/TextInputTest.php,`integer()`,derives `integer()` input attributes from its boolean condition,unit,yes,ported,,crates/forms/tests/components/text_input.rs::derives_integer_input_attributes_from_its_boolean_condition
+Forms,tests/src/Forms/Components/TextInputTest.php,`integer()`,reevaluates dynamic `integer()` input attribute defaults,unit,,ported,,crates/forms/tests/components/text_input.rs::reevaluates_dynamic_integer_input_attribute_defaults
 Forms,tests/src/Forms/Components/TextInputTest.php,`isPasswordRevealable()` logic,returns `false` when `revealable()` is not set,unit,,pending,,
 Forms,tests/src/Forms/Components/TextInputTest.php,`isPasswordRevealable()` logic,throws `LogicException` when `revealable()` is set without `password()`,unit,,pending,,
 Forms,tests/src/Forms/Components/TextInputTest.php,`mask()`,can set `mask()`,unit,,pending,,
@@ -3391,12 +3391,12 @@ Forms,tests/src/Forms/Components/TextInputTest.php,`maxValue()`,can set `maxValu
 Forms,tests/src/Forms/Components/TextInputTest.php,`maxValue()`,can set `maxValue()` with a `Closure`,unit,,ported,,crates/forms/tests/components/text_input.rs::can_set_max_value_with_a_closure
 Forms,tests/src/Forms/Components/TextInputTest.php,`minValue()`,can set `minValue()`,unit,,ported,,crates/forms/tests/components/text_input.rs::can_set_min_value
 Forms,tests/src/Forms/Components/TextInputTest.php,`minValue()`,can set `minValue()` with a `Closure`,unit,,ported,,crates/forms/tests/components/text_input.rs::can_set_min_value_with_a_closure
-Forms,tests/src/Forms/Components/TextInputTest.php,`numeric()`,can set `numeric()`,unit,,pending,,
-Forms,tests/src/Forms/Components/TextInputTest.php,`numeric()`,can undo `numeric()` with `false`,unit,,pending,,
-Forms,tests/src/Forms/Components/TextInputTest.php,`numeric()`,defaults input attributes to `null` and can reset them after `numeric()` and `integer()`,unit,,pending,,
-Forms,tests/src/Forms/Components/TextInputTest.php,`numeric()`,derives `numeric()` input attributes from its boolean condition,unit,yes,pending,,
-Forms,tests/src/Forms/Components/TextInputTest.php,`numeric()`,preserves input attribute configuration order around `numeric()` and `integer()`,unit,,pending,,
-Forms,tests/src/Forms/Components/TextInputTest.php,`numeric()`,reevaluates dynamic `numeric()` input attribute defaults,unit,,pending,,
+Forms,tests/src/Forms/Components/TextInputTest.php,`numeric()`,can set `numeric()`,unit,,ported,,crates/forms/tests/components/text_input.rs::can_set_numeric
+Forms,tests/src/Forms/Components/TextInputTest.php,`numeric()`,can undo `numeric()` with `false`,unit,,ported,,crates/forms/tests/components/text_input.rs::can_undo_numeric_with_false
+Forms,tests/src/Forms/Components/TextInputTest.php,`numeric()`,defaults input attributes to `null` and can reset them after `numeric()` and `integer()`,unit,,ported,,crates/forms/tests/components/text_input.rs::defaults_input_attributes_to_null_and_can_reset_them_after_numeric_and_integer
+Forms,tests/src/Forms/Components/TextInputTest.php,`numeric()`,derives `numeric()` input attributes from its boolean condition,unit,yes,ported,,crates/forms/tests/components/text_input.rs::derives_numeric_input_attributes_from_its_boolean_condition
+Forms,tests/src/Forms/Components/TextInputTest.php,`numeric()`,preserves input attribute configuration order around `numeric()` and `integer()`,unit,,ported,,crates/forms/tests/components/text_input.rs::preserves_input_attribute_configuration_order_around_numeric_and_integer
+Forms,tests/src/Forms/Components/TextInputTest.php,`numeric()`,reevaluates dynamic `numeric()` input attribute defaults,unit,,ported,,crates/forms/tests/components/text_input.rs::reevaluates_dynamic_numeric_input_attribute_defaults
 Forms,tests/src/Forms/Components/TextInputTest.php,`password()`,can set `password()`,unit,,ported,,crates/forms/tests/components/text_input.rs::can_set_password
 Forms,tests/src/Forms/Components/TextInputTest.php,`revealable()`,can set `revealable()` on a `password()` input,unit,,pending,,
 Forms,tests/src/Forms/Components/TextInputTest.php,`tel()`,can set `tel()`,unit,,ported,,crates/forms/tests/components/text_input.rs::can_set_tel
@@ -3411,21 +3411,21 @@ Forms,tests/src/Forms/Components/TextInputTest.php,browser interactions,can rend
 Forms,tests/src/Forms/Components/TextInputTest.php,browser interactions,preserves focus and selection when revealing a password in the browser,browser,,pending,,
 Forms,tests/src/Forms/Components/TextInputTest.php,browser interactions,preserves focus when revealing a password with responsive actions in the browser,browser,yes,pending,,
 Forms,tests/src/Forms/Components/TextInputTest.php,browser interactions,updates dynamic `numeric()` and `integer()` attributes in the browser,browser,,pending,,
-Forms,tests/src/Forms/Components/TextInputTest.php,rendering,can render with `email(false)` undone,livewire,,pending,,
-Forms,tests/src/Forms/Components/TextInputTest.php,rendering,can render with `integer()`,livewire,,pending,,
+Forms,tests/src/Forms/Components/TextInputTest.php,rendering,can render with `email(false)` undone,livewire,,ported,,crates/forms/tests/components/text_input.rs::can_render_with_email_false_undone
+Forms,tests/src/Forms/Components/TextInputTest.php,rendering,can render with `integer()`,livewire,,ported,,crates/forms/tests/components/text_input.rs::can_render_with_integer
 Forms,tests/src/Forms/Components/TextInputTest.php,rendering,can render with `mask()`,livewire,,pending,,
 Forms,tests/src/Forms/Components/TextInputTest.php,rendering,can render with `mask()` set via `Closure`,livewire,,pending,,
 Forms,tests/src/Forms/Components/TextInputTest.php,rendering,can render with `mask()` using `RawJs`,livewire,,pending,,
-Forms,tests/src/Forms/Components/TextInputTest.php,rendering,can render with `maxValue()` set via `Closure`,livewire,,pending,,
-Forms,tests/src/Forms/Components/TextInputTest.php,rendering,can render with `minValue()` set via `Closure`,livewire,,pending,,
-Forms,tests/src/Forms/Components/TextInputTest.php,rendering,can render with `numeric(false)` undone,livewire,,pending,,
-Forms,tests/src/Forms/Components/TextInputTest.php,rendering,can render with `password()`,livewire,,pending,,
+Forms,tests/src/Forms/Components/TextInputTest.php,rendering,can render with `maxValue()` set via `Closure`,livewire,,ported,,crates/forms/tests/components/text_input.rs::can_render_with_max_value_set_via_closure
+Forms,tests/src/Forms/Components/TextInputTest.php,rendering,can render with `minValue()` set via `Closure`,livewire,,ported,,crates/forms/tests/components/text_input.rs::can_render_with_min_value_set_via_closure
+Forms,tests/src/Forms/Components/TextInputTest.php,rendering,can render with `numeric(false)` undone,livewire,,ported,,crates/forms/tests/components/text_input.rs::can_render_with_numeric_false_undone
+Forms,tests/src/Forms/Components/TextInputTest.php,rendering,can render with `password()`,livewire,,ported,,crates/forms/tests/components/text_input.rs::can_render_with_password
 Forms,tests/src/Forms/Components/TextInputTest.php,rendering,can render with `password()` and `revealable()`,livewire,,pending,,
-Forms,tests/src/Forms/Components/TextInputTest.php,rendering,can render with `placeholder()`,livewire,,pending,,
-Forms,tests/src/Forms/Components/TextInputTest.php,rendering,can render with `tel()`,livewire,,pending,,
-Forms,tests/src/Forms/Components/TextInputTest.php,rendering,can render with `type()` set via `Closure`,livewire,,pending,,
-Forms,tests/src/Forms/Components/TextInputTest.php,rendering,can render with custom `type()`,livewire,,pending,,
-Forms,tests/src/Forms/Components/TextInputTest.php,rendering,renders input attribute defaults from changing dynamic `numeric()` and `integer()` conditions,livewire,,pending,,
+Forms,tests/src/Forms/Components/TextInputTest.php,rendering,can render with `placeholder()`,livewire,,ported,,crates/forms/tests/components/text_input.rs::can_render_with_placeholder
+Forms,tests/src/Forms/Components/TextInputTest.php,rendering,can render with `tel()`,livewire,,ported,,crates/forms/tests/components/text_input.rs::can_render_with_tel
+Forms,tests/src/Forms/Components/TextInputTest.php,rendering,can render with `type()` set via `Closure`,livewire,,ported,,crates/forms/tests/components/text_input.rs::can_render_with_type_set_via_closure
+Forms,tests/src/Forms/Components/TextInputTest.php,rendering,can render with custom `type()`,livewire,,ported,,crates/forms/tests/components/text_input.rs::can_render_with_custom_type
+Forms,tests/src/Forms/Components/TextInputTest.php,rendering,renders input attribute defaults from changing dynamic `numeric()` and `integer()` conditions,livewire,,ported,,crates/forms/tests/components/text_input.rs::renders_input_attribute_defaults_from_changing_dynamic_numeric_and_integer_conditions
 Forms,tests/src/Forms/Components/TextInputTest.php,state,can `trim()` whitespace from `TextInput`,livewire,yes,pending,,
 Forms,tests/src/Forms/Components/TextInputTest.php,state,can require an alternative when trimmed recovery input is empty,unit,,pending,,
 Forms,tests/src/Forms/Components/TextInputTest.php,state,can strip characters before applying `numeric()` state cast,livewire,yes,pending,,
@@ -3438,17 +3438,17 @@ Forms,tests/src/Forms/Components/TextInputTest.php,state,trims after stripping a
 Forms,tests/src/Forms/Components/TextInputTest.php,state,uses trimmed logical state for dependent conditions without changing raw input,unit,yes,pending,,
 Forms,tests/src/Forms/Components/TextInputTest.php,state type validation,applies `maxLength()` to the string length of integer state,livewire,yes,pending,,
 Forms,tests/src/Forms/Components/TextInputTest.php,state type validation,passes normalized text to custom validation mutations without changing saved state,unit,yes,pending,,
-Forms,tests/src/Forms/Components/TextInputTest.php,state type validation,preserves explicit `numeric()` validation when toggling `integer()`,unit,yes,pending,,
+Forms,tests/src/Forms/Components/TextInputTest.php,state type validation,preserves explicit `numeric()` validation when toggling `integer()`,unit,yes,ported,,crates/forms/tests/components/text_input.rs::preserves_explicit_numeric_validation_when_toggling_integer
 Forms,tests/src/Forms/Components/TextInputTest.php,state type validation,preserves integer-backed enum state passed to `mutateStateForValidationUsing()`,unit,,pending,,
 Forms,tests/src/Forms/Components/TextInputTest.php,state type validation,preserves numeric and integer validation through the schema,unit,yes,pending,,
-Forms,tests/src/Forms/Components/TextInputTest.php,state type validation,reevaluates dynamic numeric and integer conditions,unit,yes,pending,,
+Forms,tests/src/Forms/Components/TextInputTest.php,state type validation,reevaluates dynamic numeric and integer conditions,unit,yes,ported,,crates/forms/tests/components/text_input.rs::reevaluates_dynamic_numeric_and_integer_conditions
 Forms,tests/src/Forms/Components/TextInputTest.php,state type validation,still rejects non-textual state after validation mutation,unit,yes,pending,,
 Forms,tests/src/Forms/Components/TextInputTest.php,state type validation,still validates numeric `TextInput` state as a number,livewire,,pending,,
 Forms,tests/src/Forms/Components/TextInputTest.php,state type validation,validates integer and float state as text without changing the saved type,livewire,yes,pending,,
 Forms,tests/src/Forms/Components/TextInputTest.php,state type validation,validates integer state from `default()` without changing the saved type,livewire,,pending,,
 Forms,tests/src/Forms/Components/TextInputTest.php,state type validation,validates integer-backed enum state as text without changing the saved type,unit,yes,pending,,
 Forms,tests/src/Forms/Components/TextInputTest.php,state type validation,validates numeric state assigned by `$set()` or `formatStateUsing()`,unit,yes,pending,,
-Forms,tests/src/Forms/Components/TextInputTest.php,state type validation,"validates textual, numeric, and integer state",unit,yes,pending,,
+Forms,tests/src/Forms/Components/TextInputTest.php,state type validation,"validates textual, numeric, and integer state",unit,yes,ported,,crates/forms/tests/components/text_input.rs::validates_textual_numeric_and_integer_state
 Forms,tests/src/Forms/Components/TextInputTest.php,validation,accepts value meeting `minValue()` via rule closure,livewire,,ported,,crates/forms/tests/components/text_input.rs::accepts_value_meeting_min_value_via_rule_closure
 Forms,tests/src/Forms/Components/TextInputTest.php,validation,accepts value within `maxValue()` via rule closure,livewire,,ported,,crates/forms/tests/components/text_input.rs::accepts_value_within_max_value_via_rule_closure
 Forms,tests/src/Forms/Components/TextInputTest.php,validation,rejects value below `minValue()` via rule closure,livewire,,ported,,crates/forms/tests/components/text_input.rs::rejects_value_below_min_value_via_rule_closure
@@ -7073,11 +7073,11 @@ Support,tests/src/Support/MarkdownTest.php,,can convert a block of markdown to a
 Support,tests/src/Support/MarkdownTest.php,,can convert inline markdown to a string of HTML,render,,pending,,
 Support,tests/src/Support/MarkdownTest.php,,can create a block `Markdown` instance via `block()`,render,,pending,,
 Support,tests/src/Support/MarkdownTest.php,,can create an inline `Markdown` instance via `inline()`,render,,pending,,
-Support,tests/src/Support/RawJsTest.php,,can be constructed with `make()`,unit,,pending,,
-Support,tests/src/Support/RawJsTest.php,,does not JSON-encode strings like `Js::from()` would,unit,,pending,,
-Support,tests/src/Support/RawJsTest.php,,extends `Js`,unit,,pending,,
-Support,tests/src/Support/RawJsTest.php,,preserves complex expressions,unit,,pending,,
-Support,tests/src/Support/RawJsTest.php,,stores raw JavaScript without encoding,unit,,pending,,
+Support,tests/src/Support/RawJsTest.php,,can be constructed with `make()`,unit,,skipped,asserts a PHP class relationship that has no Rust counterpart,
+Support,tests/src/Support/RawJsTest.php,,does not JSON-encode strings like `Js::from()` would,unit,,ported,,crates/support/tests/raw_js.rs::does_not_json_encode_strings_like_js_from_would
+Support,tests/src/Support/RawJsTest.php,,extends `Js`,unit,,skipped,asserts a PHP class relationship that has no Rust counterpart,
+Support,tests/src/Support/RawJsTest.php,,preserves complex expressions,unit,,ported,,crates/support/tests/raw_js.rs::preserves_complex_expressions
+Support,tests/src/Support/RawJsTest.php,,stores raw JavaScript without encoding,unit,,ported,,crates/support/tests/raw_js.rs::stores_raw_javascript_without_encoding
 Support,tests/src/Support/Services/FilesystemPathResolverTest.php,,rejects file names that do not resolve to a descendant file,unit,yes,pending,,
 Support,tests/src/Support/Services/FilesystemPathResolverTest.php,,reports invalid directories with the same path validation exception,unit,yes,pending,,
 Support,tests/src/Support/Services/FilesystemPathResolverTest.php,,resolves file names within the configured directory,unit,yes,pending,,

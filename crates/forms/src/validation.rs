@@ -56,6 +56,23 @@ impl<'a> Check<'a> {
         }
     }
 
+    pub(crate) fn integer(&mut self) {
+        let whole = match self.state {
+            Value::Number(number) => number.is_i64() || number.is_u64(),
+            Value::String(text) => text.trim().parse::<i64>().is_ok(),
+            _ => false,
+        };
+        if !whole {
+            self.fail("integer", "The :attribute field must be an integer.");
+        }
+    }
+
+    pub(crate) fn min_length(&mut self, length: u32) {
+        if self.size(false) < f64::from(length) {
+            self.fail("min", &format!("The :attribute field must be at least {length} characters."));
+        }
+    }
+
     pub(crate) async fn email(&mut self) -> Result<()> {
         if !self.passes(Rule::email()).await? {
             self.fail("email", "The :attribute field must be a valid email address.");

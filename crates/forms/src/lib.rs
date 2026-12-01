@@ -7,4 +7,4 @@ mod text_input;
 mod validation;
 
 pub use select::Select;
-pub use text_input::TextInput;
+pub use text_input::{Step, TextInput};
