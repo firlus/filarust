@@ -1,0 +1,7 @@
+[submodule "reference/livewire"]
+	path = reference/livewire
+	url = https://github.com/livewire/livewire.git
+[submodule "reference/filament"]
+	path = reference/filament
+	url = https://github.com/filamentphp/filament.git
+	branch = 5.x
