@@ -1,6 +1,6 @@
 [workspace]
 resolver = "3"
-members = ["crates/support", "crates/schemas", "crates/forms", "crates/fixtures", "crates/parity"]
+members = ["crates/support", "crates/schemas", "crates/forms", "crates/fixtures", "crates/panels", "crates/parity"]
 exclude = ["parity", "reference"]
 
 [workspace.package]
@@ -12,6 +12,8 @@ publish = false
 
 [workspace.dependencies]
 filarust-fixtures = { path = "crates/fixtures" }
+filarust-forms = { path = "crates/forms" }
+filarust-panels = { path = "crates/panels" }
 filarust-parity = { path = "crates/parity" }
 filarust-schemas = { path = "crates/schemas" }
 filarust-support = { path = "crates/support" }
